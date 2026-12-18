@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tin Học Pro — Học Nhanh, Nhớ Sâu &amp; Thi Thử 125 Câu</title>
+  <meta name="theme-color" content="#4f46e5" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] } } }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .card-flip { perspective: 1000px; }
+    .card-inner { transition: transform 0.45s cubic-bezier(.4,.2,.2,1); transform-style: preserve-3d; }
+    .card-flip.flipped .card-inner { transform: rotateY(180deg); }
+    .card-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .card-back { transform: rotateY(180deg); }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">IT</div>
+        <div class="min-w-0">
+          <h1 class="font-bold text-sm sm:text-base truncate">Tin Học Pro • Lộ Trình 4 Chặng (125 Câu)</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Phủ 100% P1 &amp; P2 • Đã đính chính 7 lỗi sách in • Tự lưu tiến độ</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="hdr-readiness" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Sẵn sàng: 0%</span>
+        <button id="themeBtn" onclick="toggleTheme()" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium" title="Đổi giao diện Sáng/Tối">🌙</button>
+      </div>
+    </div>
+    <nav class="max-w-5xl mx-auto px-4 flex gap-1 overflow-x-auto pb-2">
+      <button onclick="switchTab('plan')" data-tab="plan" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap">🗺️ Lộ trình 4 chặng</button>
+      <button onclick="switchTab('learn')" data-tab="learn" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap">⚡ Học nhanh &amp; 12 Hình</button>
+      <button onclick="switchTab('quiz')" data-tab="quiz" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap">📝 Luyện &amp; Thi thử</button>
+      <button onclick="switchTab('binary')" data-tab="binary" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap">🧮 Lab Nhị phân</button>
+      <button onclick="switchTab('lookup')" data-tab="lookup" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap">🔎 Tra A–Z &amp; 7 Lỗi in</button>
+    </nav>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 pb-16">
+
+    <!-- TAB 1: GUIDED 4-STEP STUDY PLAN -->
+    <section id="tab-plan" class="tab-panel fade-in space-y-5">
+      <!-- Readiness Hero -->
+      <div class="bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-indigo-200">Mức độ sẵn sàng đi thi</div>
+            <h2 id="plan-hero-title" class="text-xl sm:text-2xl font-extrabold mt-0.5">Bắt đầu Chặng 1 ngay nhé!</h2>
+            <p id="plan-hero-sub" class="text-xs sm:text-sm text-indigo-100 mt-1">Hoàn thành 4 chặng (~75 phút tổng cộng) là bạn nắm chắc toàn bộ đề P1 &amp; P2 mà không cần học vẹt.</p>
+          </div>
+          <div class="text-left sm:text-right shrink-0">
+            <div id="plan-pct" class="text-3xl sm:text-4xl font-extrabold">0%</div>
+            <div id="plan-mini-stats" class="text-xs text-indigo-200">0/125 câu đã thuộc</div>
+          </div>
+        </div>
+        <div class="w-full bg-white/20 rounded-full h-2.5 overflow-hidden">
+          <div id="plan-bar" class="bg-emerald-300 h-2.5 rounded-full transition-all duration-500" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- 4 Steps Roadmap -->
+      <div class="grid sm:grid-cols-2 gap-3.5">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">CHẶNG 1 • 5 phút</span>
+              <span id="step1-badge" class="text-xs font-bold text-slate-400">Chưa xong</span>
+            </div>
+            <h3 class="font-bold text-base">Đọc 7 Lỗi &amp; Bẫy sách in</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Tránh học nhầm 2 phép cộng nhị phân sai, lỗi Audio/Video và Align Middle giữa P1–P2.</p>
+          </div>
+          <button onclick="markStep('s1'); switchTab('lookup'); document.getElementById('errata-anchor').scrollIntoView({behavior:'smooth'})" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Mở 7 Lỗi sách in →</button>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-300">CHẶNG 2 • 20 phút</span>
+              <span id="step2-badge" class="text-xs font-bold text-slate-400">0/12 Hình thuộc</span>
+            </div>
+            <h3 class="font-bold text-base">6 Quy tắc Vàng &amp; 12 Thẻ Hình</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Đọc 6 thẻ tóm tắt siêu ngắn và lật thuộc 12 thẻ Số hiệu Hình (D1, I3, H2, K1, K11, M12, M13, g11...).</p>
+          </div>
+          <button onclick="switchTab('learn')" class="w-full py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">Vào Học nhanh &amp; Flashcard →</button>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300">CHẶNG 3 • 20 phút</span>
+              <span id="step3-badge" class="text-xs font-bold text-slate-400">0 câu đúng</span>
+            </div>
+            <h3 class="font-bold text-base">Bật bit Nhị phân &amp; Luyện từng phần</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Tự bấm 8 ô bit để hiểu bản chất nhị phân trong 5 phút, sau đó làm nhanh từng chuyên đề 15–20 câu.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="switchTab('binary')" class="py-2 rounded-xl bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 hover:bg-indigo-100 text-xs font-bold">Lab Nhị phân</button>
+            <button onclick="switchTab('quiz')" class="py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Luyện từng phần →</button>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300">CHẶNG 4 • 30 phút</span>
+              <span id="step4-badge" class="text-xs font-bold text-slate-400">Chưa thi thử</span>
+            </div>
+            <h3 class="font-bold text-base">Thi thử 40 câu &amp; Xóa sạch câu sai</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Bấm thi thử 40 câu (30 phút, chấm điểm thang 10). Sau đó bấm 1 nút để làm lại đúng các câu sai.</p>
+          </div>
+          <button onclick="launchMockExam()" class="w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">🏆 Thi thử 40 câu ngay (30 phút)</button>
+        </div>
+      </div>
+
+      <!-- Per-topic Mastery Grid -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-sm sm:text-base">Tiến độ theo 6 chuyên đề (bấm vào chuyên đề để luyện ngay)</h3>
+          <button onclick="resetProgress()" class="text-xs text-slate-400 hover:text-rose-600 font-medium">Xóa tiến độ</button>
+        </div>
+        <div id="plan-topic-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LEARN FAST (6 GOLDEN RULES + 12 FIGURE FLASHCARDS) -->
+    <section id="tab-learn" class="tab-panel hidden fade-in space-y-6">
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-extrabold text-base sm:text-lg">⚡ 6 Thẻ Quy Tắc Vàng (Đọc 10 phút nhớ 80% đề)</h2>
+        </div>
+        <div id="golden-rules-grid" class="grid sm:grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <!-- 12 Figure Flashcards -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-extrabold text-base sm:text-lg">🖼️ 12 Thẻ Flashcard Số Hiệu Hình</h2>
+            <p class="text-xs text-slate-500">Bấm vào thẻ để lật xem đáp án, rồi chọn "Đã thuộc" hoặc "Ôn lại" để hệ thống nhớ.</p>
+          </div>
+          <span id="fc-counter" class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">1 / 12</span>
+        </div>
+
+        <div id="fc-box" class="card-flip cursor-pointer h-56" onclick="this.classList.toggle('flipped')">
+          <div class="card-inner relative w-full h-full">
+            <div class="card-face absolute inset-0 rounded-2xl border-2 border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/40 flex flex-col items-center justify-center p-6 text-center">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-2">Mặt trước — Mã Hình trong đề</div>
+              <div id="fc-front" class="text-lg sm:text-2xl font-extrabold"></div>
+              <div id="fc-status-pill" class="mt-3 text-xs font-semibold"></div>
+              <div class="text-[11px] text-slate-400 mt-2">(Chạm để lật thẻ)</div>
+            </div>
+            <div class="card-face card-back absolute inset-0 rounded-2xl border-2 border-emerald-200 dark:border-emerald-800 bg-emerald-50/80 dark:bg-emerald-950/40 flex flex-col justify-center p-5 sm:p-6 overflow-y-auto">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-2">Mặt sau — Ánh xạ số cần thuộc</div>
+              <ul id="fc-back" class="space-y-1.5 text-xs sm:text-sm font-medium"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button onclick="moveCard(-1)" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-semibold">← Trước</button>
+          <div class="flex gap-2">
+            <button onclick="markCard(false)" class="px-3.5 py-2 rounded-xl bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 text-xs sm:text-sm font-bold">🔁 Chưa thuộc</button>
+            <button onclick="markCard(true)" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold">✅ Đã thuộc</button>
+          </div>
+          <button onclick="moveCard(1)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold">Tiếp →</button>
+        </div>
+
+        <div id="fig-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUIZ & MOCK EXAM -->
+    <section id="tab-quiz" class="tab-panel hidden fade-in">
+      <!-- Setup Screen -->
+      <div id="quiz-setup" class="space-y-4">
+        <!-- Quick 1-click actions -->
+        <div class="grid sm:grid-cols-3 gap-3">
+          <button onclick="launchQuickMode('all', 20, 'instant')" class="text-left bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-900 hover:border-indigo-500 rounded-2xl p-4 transition shadow-sm">
+            <div class="text-lg">🎯</div>
+            <div class="font-bold text-sm mt-1">Luyện nhanh 20 câu</div>
+            <div class="text-xs text-slate-500 mt-0.5">Chấm &amp; giải thích ngay sau mỗi câu (~5 phút)</div>
+          </button>
+          <button onclick="launchQuickMode('wrong', 999, 'instant')" class="text-left bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900 hover:border-rose-500 rounded-2xl p-4 transition shadow-sm">
+            <div class="text-lg">🔥</div>
+            <div class="font-bold text-sm mt-1">Xử lý câu sai (<span id="quick-wrong-cnt">0</span>)</div>
+            <div class="text-xs text-slate-500 mt-0.5">Chỉ ôn lại đúng các câu từng chọn nhầm</div>
+          </button>
+          <button onclick="launchMockExam()" class="text-left bg-gradient-to-br from-rose-600 to-pink-600 text-white rounded-2xl p-4 transition shadow-sm hover:opacity-95">
+            <div class="text-lg">🏆</div>
+            <div class="font-bold text-sm mt-1">Thi thử 40 câu (30 phút)</div>
+            <div class="text-xs text-rose-100 mt-0.5">Đếm ngược như thi thật, nộp bài chấm thang 10</div>
+          </button>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+          <h2 class="font-bold text-base">Tùy chỉnh bộ đề luyện tập (125 câu)</h2>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-2">Chọn chuyên đề</label>
+            <div id="topic-chips" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Bộ lọc</label>
+              <select id="quiz-mode" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm">
+                <option value="all">Toàn bộ câu hỏi phù hợp</option>
+                <option value="unmastered">Ưu tiên câu chưa làm / còn sai</option>
+                <option value="wrong">Chỉ câu từng làm sai</option>
+                <option value="figure">Chỉ câu Số hiệu Hình</option>
+                <option value="errata">Chỉ câu có lỗi / bẫy sách in</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Số lượng câu</label>
+              <select id="quiz-count" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm">
+                <option value="15">15 câu (Siêu nhanh)</option>
+                <option value="30">30 câu (Vừa sức)</option>
+                <option value="40">40 câu (Chuẩn đề thi)</option>
+                <option value="999" selected>Tất cả câu đã chọn</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Chế độ phản hồi</label>
+              <select id="quiz-feedback" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm">
+                <option value="instant" selected>Học: hiện đáp án &amp; giải thích ngay</option>
+                <option value="exam">Thi thật: nộp bài mới chấm điểm</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button onclick="startQuiz()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm">Bắt đầu ngay</button>
+            <span class="text-xs text-slate-500 ml-auto">Đáp án A/B/C/D tự động đảo vị trí mỗi lượt</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Quiz Screen -->
+      <div id="quiz-active" class="hidden space-y-4">
+        <div class="flex items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5">
+          <div class="flex items-center gap-3">
+            <button onclick="quitQuiz()" class="text-xs font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white">← Thoát</button>
+            <span id="quiz-progress-label" class="text-sm font-bold">Câu 1 / 20</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="quiz-timer" class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800">00:00</span>
+            <button onclick="finishQuiz()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Nộp bài</button>
+          </div>
+        </div>
+        <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden">
+          <div id="quiz-bar" class="bg-indigo-600 h-1.5 transition-all" style="width:0%"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="q-topic-badge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300"></span>
+            <span id="q-special-badge" class="hidden text-[11px] font-semibold px-2.5 py-0.5 rounded-full"></span>
+          </div>
+          <h3 id="q-stem" class="text-base sm:text-lg font-bold leading-snug"></h3>
+          <div id="q-options" class="space-y-2.5"></div>
+          <div id="q-exp" class="hidden rounded-xl p-3.5 text-sm leading-relaxed border"></div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <button onclick="prevQ()" id="btn-prev" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold disabled:opacity-40">← Câu trước</button>
+          <span class="text-xs text-slate-500 hidden sm:inline">Phím tắt: 1–4 chọn đáp án • Enter / → câu tiếp</span>
+          <button onclick="nextQ()" id="btn-next" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Câu tiếp →</button>
+        </div>
+
+        <div id="q-palette" class="flex flex-wrap gap-1.5 pt-2"></div>
+      </div>
+
+      <!-- Result Screen -->
+      <div id="quiz-result" class="hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 text-center space-y-3">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Kết quả lượt làm</div>
+          <div id="res-score" class="text-4xl font-extrabold text-indigo-600 dark:text-indigo-400">0/0</div>
+          <p id="res-sub" class="text-sm text-slate-600 dark:text-slate-300"></p>
+          <div id="res-breakdown" class="flex flex-wrap justify-center gap-2 pt-1"></div>
+          <div class="flex flex-wrap justify-center gap-2 pt-2">
+            <button id="btn-retry-wrong" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Làm lại ngay các câu sai</button>
+            <button onclick="backToSetup()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold">Về màn hình luyện tập</button>
+          </div>
+        </div>
+        <div id="res-review" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: INTERACTIVE BINARY LAB -->
+    <section id="tab-binary" class="tab-panel hidden fade-in space-y-5">
+      <!-- Visual 8-bit Toggle Playground -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+        <div>
+          <h2 class="font-extrabold text-base sm:text-lg">💡 Bảng bật/tắt 8 Bit trực quan (Hiểu trong 30 giây)</h2>
+          <p class="text-xs text-slate-500">Bấm vào từng ô bên dưới để bật (1) hoặc tắt (0) bit — bạn sẽ thấy ngay cách đổi nhị phân ↔ thập phân mà không cần học thuộc!</p>
+        </div>
+        <div id="bit-playground" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-slate-100 dark:bg-slate-800 p-4">
+          <div>
+            <div class="text-[11px] text-slate-500">Chuỗi nhị phân (Hệ 2)</div>
+            <div id="pg-bin" class="text-xl font-mono font-extrabold text-indigo-600 dark:text-indigo-400">0</div>
+          </div>
+          <div>
+            <div class="text-[11px] text-slate-500">Phép cộng trọng số</div>
+            <div id="pg-sum" class="text-xs sm:text-sm font-mono font-semibold">0</div>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] text-slate-500">Giá trị Thập phân (Hệ 10)</div>
+            <div id="pg-dec" class="text-2xl font-mono font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <span class="text-slate-500 self-center mr-1">Thử nhanh số trong đề:</span>
+          <button onclick="setPgDec(18)" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold">18</button>
+          <button onclick="setPgDec(25)" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold">25</button>
+          <button onclick="setPgDec(28)" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold">28</button>
+          <button onclick="setPgDec(33)" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold">33</button>
+          <button onclick="setPgDec(37)" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold">37</button>
+          <button onclick="setPgDec(56)" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold">56</button>
+          <button onclick="setPgDec(0)" class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 font-semibold ml-auto">Đặt về 0</button>
+        </div>
+      </div>
+
+      <!-- Practice Drill -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-bold text-base">Máy sinh bài tập Nhị phân</h2>
+            <p class="text-xs text-slate-500">Chọn dạng bài rồi tự tính nhẩm để phản xạ nhanh trong phòng thi.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="newBinTask('conv')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold">10 → 2</button>
+            <button onclick="newBinTask('bin2dec')" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-semibold">2 → 10</button>
+            <button onclick="newBinTask('add')" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-semibold">Cộng (+)</button>
+            <button onclick="newBinTask('andor')" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-semibold">AND / OR</button>
+          </div>
+        </div>
+        <div class="rounded-xl bg-slate-100 dark:bg-slate-800 p-5 text-center space-y-1.5">
+          <div id="bin-type" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400"></div>
+          <div id="bin-prompt" class="text-2xl sm:text-3xl font-mono font-extrabold"></div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="bin-input" onkeydown="if(event.key==='Enter')checkBin()" type="text" placeholder="Nhập đáp án..." class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-2.5 text-base font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button onclick="checkBin()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">Kiểm tra</button>
+          <button onclick="showBinHint()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold">Xem lời giải</button>
+        </div>
+        <div id="bin-feedback" class="hidden rounded-xl p-3.5 text-sm border"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: LOOKUP A-Z & 7 ERRATA -->
+    <section id="tab-lookup" class="tab-panel hidden fade-in space-y-6">
+      <!-- Errata block -->
+      <div id="errata-anchor" class="space-y-3">
+        <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 rounded-2xl p-4 text-sm">
+          <b>⚠️ 7 Lỗi &amp; Mâu thuẫn trong tài liệu in P1 &amp; P2:</b> Đọc kỹ để tránh học vẹt theo đáp án in sai.
+        </div>
+        <div id="errata-list" class="grid sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- A-Z Search -->
+      <div class="space-y-3">
+        <h2 class="font-extrabold text-base sm:text-lg">🔎 Tra nhanh Mẹo A–Z (Đã chuẩn hóa &amp; bỏ trùng)</h2>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="cs-search" oninput="renderCheatsheet()" type="text" placeholder="Gõ từ khóa (vd: 11010, Ctrl+5, Align, K11, .VnTime, mail, STAR...)" class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <select id="cs-cat" onchange="renderCheatsheet()" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 py-2 text-sm">
+              <option value="">Tất cả nhóm</option>
+              <option>Nhị phân</option>
+              <option>Windows</option>
+              <option>Phím tắt</option>
+              <option>Word &amp; Bảng</option>
+              <option>Mail &amp; Hình</option>
+              <option>PowerPoint</option>
+            </select>
+          </div>
+          <div id="cs-letters" class="flex flex-wrap gap-1"></div>
+        </div>
+        <div id="cs-count" class="text-xs text-slate-500"></div>
+        <div id="cs-list" class="space-y-2"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const DATA = {"topics": [{"id": 0, "name": "Hệ đếm & Nhị phân", "short": "Nhị phân", "icon": "🔢", "desc": "Bin/Oct/Dec/Hex, đổi 10↔2, cộng, nhân, AND/OR, Bit–PB"}, {"id": 1, "name": "Phần cứng, Windows & Mạng", "short": "Windows", "icon": "💻", "desc": "CPU, RAM/ROM, thiết bị vào/ra, 3 bước xử lý, Hình D1, phím tắt Windows, mạng STAR"}, {"id": 2, "name": "Bảng mã & Phím tắt Word", "short": "Phím tắt", "icon": "⌨️", "desc": "TCVN3/Unicode/VNI, .VnTimeH, Ctrl+L/E/R/J/5/0/Home/End, Hình 1 & H2"}, {"id": 3, "name": "Định dạng, Cột, In ấn & Bảng", "short": "Word & Bảng", "icon": "📄", "desc": "Chia cột, First line/Hanging, Margins, In chẵn/lẻ, Hình I3, Bảng & Sum/Max"}, {"id": 4, "name": "Trộn thư, Bảo mật & Đồ họa", "short": "Mail & Hình", "icon": "✉️", "desc": "Mail Merge (Hình g11), đặt/gỡ mật khẩu, Group/Flip/Align/Shadow, Hình K1"}, {"id": 5, "name": "PowerPoint & Hiệu ứng", "short": "PowerPoint", "icon": "🎬", "desc": "F5/Shift+F5, Normal/Sorter, Hình K11/N22/M12/M13/F11/D14/B12/K23/E24, Audio/Video"}], "questions": [[0, "Ký hiệu Bin (Binary Number System) dùng để chỉ hệ đếm nào?", ["Hệ nhị phân (cơ số 2)", "Hệ bát phân (cơ số 8)", "Hệ thập phân (cơ số 10)", "Hệ thập lục phân (cơ số 16)"], 0, "Bin = Binary = hệ nhị phân, chỉ sử dụng 2 chữ số là 0 và 1.", ""], [0, "Hệ bát phân (Octal Number System) chỉ sử dụng những chữ số nào?", ["0, 1", "0, 1, 2, ..., 7", "0, 1, 2, ..., 9", "0–9 và A–F"], 1, "Oct (Octal) là hệ cơ số 8, gồm 8 chữ số từ 0 đến 7.", ""], [0, "Hệ thập lục phân (Hexadecimal Number System) sử dụng tập ký tự nào?", ["0 và 1", "0 đến 7", "0 đến 9", "0–9 và A, B, C, D, E, F"], 3, "Hex (Hexadecimal) là hệ cơ số 16: gồm 0–9 và 6 chữ cái A(=10) đến F(=15).", ""], [0, "Ký hiệu Dec (Decimal Number System) chỉ hệ đếm nào?", ["Hệ nhị phân", "Hệ bát phân", "Hệ thập phân", "Hệ thập lục phân"], 2, "Dec = Decimal = hệ thập phân, dùng 10 chữ số từ 0 đến 9.", ""], [0, "Để chuyển một số nguyên từ hệ 10 sang hệ 2, ta thực hiện theo quy tắc nào?", ["Chia liên tiếp cho 2 đến khi thương bằng 0, đọc số dư từ dưới lên", "Chia liên tiếp cho 2, đọc số dư từ trên xuống", "Nhân liên tiếp với 2, lấy phần nguyên", "Chia liên tiếp cho 10, lấy số dư"], 0, "Quy tắc chuẩn: chia nguyên liên tiếp cho 2 tới thương = 0, ghép các số dư theo chiều từ dưới lên trên.", ""], [0, "Nguyên tắc chuyển số từ hệ 2 sang hệ 10: mỗi đơn vị ở một hàng bất kỳ có giá trị bằng bao nhiêu?", ["10 đơn vị ở hàng bên phải", "2 đơn vị ở hàng ngay bên phải", "8 đơn vị ở hàng bên phải", "16 đơn vị ở hàng bên phải"], 1, "Trong hệ cơ số 2, mỗi hàng sang trái có trọng số gấp đôi (×2) hàng ngay bên phải.", ""], [0, "Số 18 (hệ 10) chuyển sang hệ nhị phân là?", ["10010", "10100", "10001", "11000"], 0, "18 = 16 + 2 → bật bit 16 và bit 2 → 10010.", ""], [0, "Số 25 (hệ 10) chuyển sang hệ nhị phân là?", ["10110", "11001", "11010", "10011"], 1, "25 = 16 + 8 + 1 → 11001.", ""], [0, "Số 28 (hệ 10) chuyển sang hệ nhị phân là?", ["11010", "10110", "11100", "11110"], 2, "28 = 16 + 8 + 4 → 11100.", ""], [0, "Số 37 (hệ 10) chuyển sang hệ nhị phân là?", ["100101", "101001", "100011", "101101"], 0, "37 = 32 + 4 + 1 → 100101.", ""], [0, "Số 56 (hệ 10) chuyển sang hệ nhị phân là?", ["110100", "111000", "101100", "111010"], 1, "56 = 32 + 16 + 8 → 111000.", ""], [0, "Số 100000 (hệ 2) có giá trị bao nhiêu trong hệ 10?", ["16", "31", "32", "64"], 2, "100000₂ = 2⁵ = 32.", ""], [0, "Số 100001 (hệ 2) có giá trị bao nhiêu trong hệ 10?", ["32", "33", "34", "35"], 1, "100001₂ = 32 + 1 = 33.", ""], [0, "Số 100010 (hệ 2) có giá trị bao nhiêu trong hệ 10?", ["32", "33", "34", "36"], 2, "100010₂ = 32 + 2 = 34.", ""], [0, "Kết quả đúng của phép cộng nhị phân 1100 + 10111 là?", ["100011", "100101", "110011", "101011"], 0, "1100₂ (12) + 10111₂ (23) = 35 = 32 + 2 + 1 = 100011₂.", ""], [0, "Kết quả ĐÚNG của phép cộng 11010 + 10110 là?", ["110000 (48)", "11000 (24)", "101100 (44)", "110010 (50)"], 0, "⚠️ Lỗi in trong cả P1 & P2: sách in ghi nhầm 11000 (thiếu 1 số 0 cuối). Tính đúng: 26 + 22 = 48 = 110000₂.", "errata"], [0, "Kết quả ĐÚNG của phép cộng 1111 + 1011 là?", ["11110 (30)", "11010 (26)", "11000 (24)", "10110 (22)"], 1, "⚠️ Lỗi in trong cả P1 & P2: sách in ghi nhầm 11110 (30). Tính đúng: 15 + 11 = 26 = 11010₂.", "errata"], [0, "Kết quả của phép cộng 1101 + 1111 là?", ["11010", "11100", "11110", "10110"], 1, "13 + 15 = 28 = 16 + 8 + 4 = 11100₂.", ""], [0, "Kết quả của phép cộng 1111 + 1101 + 1001 là?", ["100101", "100111", "101001", "111001"], 0, "15 + 13 + 9 = 37 = 32 + 4 + 1 = 100101₂.", ""], [0, "Kết quả của phép cộng 1111 + 1101 + 1011 là?", ["100101", "100111", "101011", "110011"], 1, "15 + 13 + 11 = 39 = 32 + 4 + 2 + 1 = 100111₂.", ""], [0, "Biểu thức nào cho kết quả bằng 10111?", ["1010 + 1101", "1100 + 1011", "1001 + 1100", "1011 + 1011"], 0, "1010₂ (10) + 1101₂ (13) = 23 = 16 + 4 + 2 + 1 = 10111₂.", ""], [0, "Kết quả của phép nhân nhị phân 1101 * 1001 là?", ["1101101", "1110101", "1111001", "1011101"], 1, "13 × 9 = 117 = 64 + 32 + 16 + 4 + 1 = 1110101₂.", ""], [0, "1011000 là kết quả của phép nhân nhị phân nào?", ["1011 * 1000", "1011 * 1011", "1011 * 1100", "1101 * 1000"], 0, "Nhân với 1000₂ (8) chỉ cần thêm 3 chữ số 0 vào cuối: 1011 * 1000 = 1011000 (= 88).", ""], [0, "1111001 là kết quả của phép nhân nhị phân nào?", ["1011 * 1000", "1011 * 1011", "1111 * 1011", "1011 * 1100"], 1, "11 × 11 = 121 = 64 + 32 + 16 + 8 + 1 = 1111001₂.", ""], [0, "10000100 là kết quả của phép nhân nhị phân nào?", ["1011 * 1100", "1011 * 1011", "1101 * 1001", "1011 * 1000"], 0, "11 × 12 = 132 = 128 + 4 = 10000100₂.", ""], [0, "Kết quả của phép nhân nhị phân 1111 * 1011 là?", ["10100101", "10010101", "10101101", "11000101"], 0, "15 × 11 = 165 = 128 + 32 + 4 + 1 = 10100101₂.", ""], [0, "Kết quả của biểu thức 110011 OR 10111 là?", ["110111", "100011", "110001", "111111"], 0, "OR: chỉ cần 1 trong 2 bit bằng 1 thì ra 1 → 110011 OR 010111 = 110111.", ""], [0, "Kết quả của biểu thức 11001 AND 10111 là?", ["10001", "11111", "10101", "10011"], 0, "AND: cả 2 bit cùng bằng 1 mới ra 1 → 11001 AND 10111 = 10001.", ""], [0, "10010 là kết quả của biểu thức logic nào?", ["10110 AND 11010", "10110 OR 10011", "11001 AND 10111", "110011 OR 10111"], 0, "10110 AND 11010 = 10010.", ""], [0, "10111 là kết quả của biểu thức logic nào?", ["10110 OR 10011", "10110 AND 11010", "11001 AND 10111", "10110 AND 10011"], 0, "10110 OR 10011 = 10111.", ""], [0, "Thứ tự đúng của các đơn vị đo thông tin từ NHỎ đến LỚN là?", ["Bit, Byte, KB, MB, GB, TB, PB", "Byte, Bit, KB, MB, GB, TB, PB", "Bit, KB, Byte, MB, GB, TB, PB", "Bit, Byte, MB, KB, GB, PB, TB"], 0, "Từ nhỏ đến lớn: Bit → Byte → KB → MB → GB → TB → PB. (Từ lớn đến nhỏ: TB → GB → MB → KB → Byte → Bit).", ""], [0, "Trong các đẳng thức sau, đẳng thức nào ĐÚNG?", ["1 GB = 1000 MB", "1 GB = 1024 MB", "16 Bit = 4 Byte", "2 GB = 2000 MB"], 1, "1 GB = 1024 MB; 2 GB = 2048 MB; 1 Byte = 8 Bit → 16 Bit = 2 Byte.", ""], [0, "16 Bit tương đương với bao nhiêu Byte?", ["1 Byte", "2 Byte", "4 Byte", "8 Byte"], 1, "1 Byte = 8 Bit ⇒ 16 Bit = 16 / 8 = 2 Byte.", ""], [1, "Bộ vi xử lý trung tâm CPU gồm những thành phần chính nào?", ["Khối tính toán (ALU), khối điều khiển (CU) và thanh ghi (Register)", "Màn hình, bàn phím và chuột", "Ổ cứng SSD và bộ nhớ ngoài", "Chỉ gồm bộ nhớ ROM và máy in"], 0, "CPU gồm ALU (tính toán), CU (điều khiển) và Register (thanh ghi).", ""], [1, "Bộ nhớ ROM và RAM được xếp chung vào nhóm bộ nhớ nào?", ["Primary memory (bộ nhớ trong)", "Secondary memory (bộ nhớ ngoài)", "Bộ nhớ lưu trữ quang học", "Bộ nhớ đám mây"], 0, "ROM và RAM đều là bộ nhớ chính / bộ nhớ trong (Primary memory).", ""], [1, "Tốc độ xử lý của máy tính phụ thuộc vào yếu tố nào?", ["Tất cả các yếu tố (tốc độ CPU, dung lượng RAM, bus, ổ cứng...)", "Chỉ phụ thuộc kích thước màn hình", "Chỉ phụ thuộc loại bàn phím", "Chỉ phụ thuộc tên thư mục"], 0, "Theo mẹo P1 & P2: 'Tốc độ của máy tính phụ thuộc...' → chọn 'Tất cả...'.", ""], [1, "Nhóm thiết bị nào sau đây đều là thiết bị NHẬP (vào) dữ liệu?", ["Bàn phím, chuột, máy quét", "Màn hình, máy in, loa", "Màn hình, máy in, bàn phím", "Loa, máy chiếu, máy in"], 0, "Vào (Input): bàn phím, chuột, máy quét. Ra (Output): màn hình, máy in, loa.", ""], [1, "Màn hình, máy in, loa thuộc nhóm thiết bị nào?", ["Thiết bị ra (Output)", "Thiết bị vào (Input)", "Thiết bị lưu trữ", "Thiết bị xử lý trung tâm"], 0, "Màn hình, máy in, loa dùng để xuất thông tin ra cho người dùng (thiết bị ra).", ""], [1, "Quy trình xử lý thông tin gồm 3 bước theo đúng thứ tự là?", ["Vào thông tin → Xử lý thông tin → Xuất và lưu trữ thông tin", "Xử lý thông tin → Vào thông tin → Lưu trữ", "Lưu trữ → Vào thông tin → Xuất thông tin", "Xuất thông tin → Xử lý → Vào thông tin"], 0, "Bước 1: Vào thông tin; Bước 2: Xử lý thông tin; Bước 3: Xuất và lưu trữ thông tin.", ""], [1, "Trong quy trình xử lý thông tin, thao tác thực hiện phép tính 50 * 1000 thuộc bước nào?", ["Bước xử lý thông tin (Bước 2)", "Bước vào thông tin (Bước 1)", "Bước xuất thông tin (Bước 3)", "Bước lưu trữ thông tin"], 0, "Mọi phép tính toán/xử lý dữ liệu đều nằm ở Bước 2 – Xử lý thông tin.", ""], [1, "Theo Hình A1 trong đề thi, các giá trị '50 và 50000' hoặc '150, 200' được xếp vào loại gì?", ["Thông tin / Thông tin số liệu", "Thiết bị phần cứng", "Hệ điều hành", "Lối tắt ứng dụng"], 0, "Mẹo Hình A1: các con số (50, 50000 / 150, 200) → Thông tin / Thông tin số liệu.", "figure"], [1, "Phát biểu nào đúng nhất về 'Thông tin' và 'Dữ liệu'?", ["Thông tin đem lại sự hiểu biết; dữ liệu là đối tượng mang thông tin", "Thông tin chỉ là số; dữ liệu chỉ là chữ", "Hai khái niệm hoàn toàn không liên quan", "Dữ liệu chỉ có sau khi xóa file"], 0, "Thông tin mô tả những gì đem lại sự hiểu biết/nhận thức; dữ liệu là đối tượng mang thông tin (có thể là chữ, số, ảnh, âm thanh → 'Tất cả').", ""], [1, "Trong Windows, tên tệp nào sau đây sẽ BỊ máy báo lỗi không hợp lệ?", ["Hoc_phan_tin1?.docx", "Hoc phan tin 1.docx", "Hoc-phan-tin-1.docx", "HocPhanTin1.docx"], 0, "Tên tệp Windows dài tối đa 255 ký tự và CẤM dùng các ký tự \\ / : * ? \" < > |. Do có dấu '?' nên `Hoc_phan_tin1?` bị báo lỗi.", ""], [1, "Khả năng tự động nhận diện và cài đặt phần cứng mới của Windows gọi là gì?", ["Plug and Play", "Drag and Drop", "Copy and Paste", "Print Preview"], 0, "Plug and Play (Cắm và chạy) giúp Windows tự nhận diện thiết bị phần cứng mới.", ""], [1, "Theo Hình D1 trong đề thi, 5 đối tượng số 1, 2, 3, 4, 5 trên màn hình Windows lần lượt là gì?", ["1: Menu Start | 2: Quick Launch | 3: Shortcut | 4: Desktop | 5: Taskbar", "1: Desktop | 2: Taskbar | 3: Menu Start | 4: Shortcut | 5: Quick Launch", "1: Taskbar | 2: Shortcut | 3: Desktop | 4: Menu Start | 5: Quick Launch", "1: Shortcut | 2: Menu Start | 3: Taskbar | 4: Desktop | 5: Quick Launch"], 0, "Thuộc lòng bộ 5 số Hình D1: 1-Start (khởi động ứng dụng), 2-Quick Launch, 3-Shortcut (lối tắt), 4-Desktop, 5-Taskbar.", "figure"], [1, "Để đổi tên một thư mục hoặc tệp đang chọn trong Windows, ta nhấn phím nào?", ["F2", "F4", "F5", "F12"], 0, "Chọn thư mục → nhấn phím F2 → gõ tên mới rồi Enter.", ""], [1, "Để chọn nhiều thư mục KHÔNG liền kề nhau (thư mục 2 và thư mục 4), ta thao tác thế nào?", ["Chọn thư mục 2, giữ phím Ctrl rồi chọn thư mục 4", "Chọn thư mục 2, giữ phím Shift rồi chọn thư mục 4", "Nhấn tổ hợp Ctrl + A", "Nhấn phím Alt + F4"], 0, "Giữ Ctrl để chọn rời rạc; giữ Shift để chọn liên tiếp từ mục 1 đến mục 5; Ctrl + A chọn tất cả.", ""], [1, "Để di chuyển thư mục vào thùng rác và để xóa HẲN không qua thùng rác lần lượt dùng phím nào?", ["Delete (vào thùng rác) | Shift + Delete (xóa hẳn)", "Backspace | Ctrl + Delete", "Shift + Delete | Delete", "Alt + F4 | Shift + F4"], 0, "Delete đưa vào Recycle Bin; Shift + Delete xóa vĩnh viễn.", ""], [1, "Để sắp xếp các cửa sổ theo chiều dọc và để hiển thị tất cả cửa sổ trên Taskbar ta chọn lệnh nào?", ["Show windows side by side | Show all windows in the Taskbar", "Align Center | Align Middle", "Print All Pages | Print Selection", "Format Background | Hide Slide"], 0, "Chuột phải Taskbar → Show windows side by side (xếp dọc); Hình B23 → Show all windows in the Taskbar.", ""], [1, "Để hiển thị các tập tin và thư mục dưới dạng danh sách gọn trong File Explorer, ta chọn?", ["View → List", "File → Close", "Home → Paragraph", "Insert → Symbol"], 0, "Mẹo đề: hiển thị tập tin và thư mục dưới dạng danh sách → View → List.", ""], [1, "Trong Control Panel, gỡ bỏ phần mềm, quản lý tài khoản và chỉnh ngày giờ nằm ở các mục nào?", ["Programs | User Accounts (chọn mức Administrator) | Clock, Language and Region", "Display | Margins | Orientation", "Printer | Mailings | Insert", "File | View | Transitions"], 0, "Gỡ phần mềm → Programs; Tài khoản người dùng → User Accounts (quyền cao nhất: Administrator); Thời gian → Clock, Language and Region.", ""], [1, "Quá trình truyền dữ liệu trên mạng máy tính bao gồm mấy bước?", ["3 bước (gói thông tin, truyền tín hiệu, nhận và giải mã)", "2 bước (nhập và xuất)", "4 bước (tạo file, lưu, in, xóa)", "5 bước cố định"], 0, "Ghi nhớ: truyền dữ liệu mạng gồm 3 bước (gói thông tin → truyền tín hiệu → nhận và giải mã).", ""], [1, "Theo Hình H2 trong đề mạng LAN, mô hình các máy nối qua thiết bị trung tâm gọi là gì?", ["Sơ đồ hình sao (STAR)", "Sơ đồ hình vòng (RING)", "Sơ đồ đường thẳng (BUS)", "Sơ đồ lưới (MESH)"], 0, "Mẹo P1 trang 17 (Hình H2): Sơ đồ mạng LAN → Sơ đồ hình sao (STAR).", "figure"], [1, "Để hiển thị tổ hợp phím tắt khi đưa con trỏ chuột qua biểu tượng lệnh (Hình B23), ta tích mục nào?", ["Show shortcut keys in ScreenTips", "Show vertical ruler in Print Layout view", "Equal column width", "Auto Check for Errors"], 0, "Mẹo P1 trang 6 (Hình B23): Show shortcut keys in ScreenTips.", "figure"], [2, "Khi soạn thảo với font '.VnTime' hoặc '.VnArabia', phải chọn bảng mã nào để không bị lỗi font?", ["TCVN3 (ABC)", "Unicode", "VNI Windows", "ASCII"], 0, "Mọi font có dấu chấm đầu `.Vn...` đều đi với bảng mã TCVN3.", ""], [2, "Khi soạn thảo với font 'Arial' hoặc 'Times New Roman', ta dùng bảng mã nào?", ["Unicode", "TCVN3", "VNI Windows", "VIQR"], 0, "Font chuẩn quốc tế (Arial, Times New Roman, Tahoma, Calibri...) dùng bảng mã Unicode.", ""], [2, "Khi đang sử dụng bảng mã Unicode hoặc TCVN3, font chữ nào sau đây là KHÔNG phù hợp?", ["VNI-Times", "Times New Roman", "Arial", ".VnTime"], 0, "Font bắt đầu bằng `VNI-...` chỉ dùng cho bảng mã VNI Windows.", ""], [2, "Câu bẫy trùng lặp trong tài liệu: 'Không ấn phím Caps Lock, dùng font nào tự động viết hoa?'", [".VnTimeH (nếu không có trong đáp án thì chọn 'Không có đáp án đúng')", "Times New Roman", "Arial", "VNI-Times"], 0, "⚠️ Chữ `H` ở cuối `.VnTimeH` là viết tắt của Hoa. Cả P1 & P2 đều lưu ý có 2 câu gần giống nhau: 1 câu chọn `.VnTimeH`, 1 câu thiếu đáp án thì chọn `Không có đáp án đúng`.", "errata"], [2, "Phím Delete và phím Backspace khác nhau như thế nào khi soạn thảo văn bản?", ["Delete xóa 1 ký tự bên phải (sau); Backspace xóa 1 ký tự phía trước (trái) con trỏ", "Delete xóa bên trái; Backspace xóa bên phải", "Cả hai đều xóa cả dòng hiện tại", "Delete xóa cả trang; Backspace xóa một từ"], 0, "Delete = xóa bên phải dấu chèn; Backspace = xóa phía trước dấu chèn.", ""], [2, "Tổ hợp phím Ctrl + Home và Ctrl + Shift + End lần lượt có chức năng gì?", ["Dời dấu chèn về đầu tài liệu | Chọn văn bản từ con trỏ về cuối tài liệu", "Chọn toàn bộ văn bản | Dời con trỏ về đầu dòng", "Ngắt trang mới | Xóa toàn bộ đoạn văn", "Mở tài liệu mới | Lưu tài liệu"], 0, "Ctrl + Home → đầu tài liệu; Ctrl + Shift + End → bôi đen từ con trỏ đến cuối tài liệu.", ""], [2, "Tổ hợp phím Ctrl + mũi tên trái (←) và Ctrl + mũi tên phải (→) có tác dụng gì?", ["Di chuyển con trỏ sang trái/phải MỘT TỪ", "Di chuyển con trỏ sang trái/phải một ký tự", "Di chuyển con trỏ lên/xuống một dòng", "Di chuyển về đầu/cuối trang"], 0, "Giữ thêm Ctrl giúp nhảy theo từng TỪ (word) sang trái hoặc phải.", ""], [2, "Phân biệt phím Page Down, tổ hợp Ctrl + Page Down và tổ hợp Ctrl + Enter trong Word?", ["Page Down: xuống 1 trang màn hình | Ctrl+Page Down: sang trang văn bản kế tiếp | Ctrl+Enter: ngắt trang", "Cả ba đều ngắt dòng mới", "Page Down: thoát Word | Ctrl+Enter: in nhanh", "Ctrl+Page Down: xóa trang | Page Down: lưu file"], 0, "Phân biệt kỹ 3 phím hay nhầm: Page Down (cuộn màn hình), Ctrl + Page Down (chuyển trang), Ctrl + Enter (chèn ngắt trang); Enter thường chỉ ngắt dòng/đoạn.", ""], [2, "Bộ phím tắt căn lề đoạn văn bản trong Word (tương ứng công cụ 12, 13, 14 ở Hình 1) là gì?", ["Ctrl + L (trái), Ctrl + E (giữa), Ctrl + R (phải), Ctrl + J (đều hai bên)", "Ctrl + L (phải), Ctrl + E (đều), Ctrl + R (giữa), Ctrl + J (trái)", "Ctrl + C (giữa), Ctrl + R (phải), Ctrl + D (đều), Ctrl + L (trái)", "Ctrl + L (trái), Ctrl + G (giữa), Ctrl + P (phải), Ctrl + J (in)"], 0, "Nhớ cụm Hình 1: 12 = Ctrl+L (Left), 13 = Ctrl+E (Center), 14 = Ctrl+R (Right), Ctrl+J = Justify (căn đều hai bên).", "figure"], [2, "Trong Word, tổ hợp phím Ctrl + 5 giãn dòng bao nhiêu (và lưu ý lỗi in sách)?", ["1,5 dòng (sách in nhầm đơn vị thành '1,5 inches')", "2 dòng (Double)", "1 dòng đơn", "0,5 cm"], 0, "⚠️ Lỗi đơn vị trong tài liệu: sách in ghi '1,5 inches' (Ctrl+5) và '2 inches' (Double). Đúng kỹ thuật Word là 1,5 dòng và 2 dòng (lines).", "errata"], [2, "Trong Word, tổ hợp phím Ctrl + 0 có chức năng gì?", ["Giãn khoảng cách đoạn văn mặc định (thêm/bớt 12pt trước đoạn)", "Đưa con trỏ về đầu dòng", "Tạo tài liệu mới", "Đóng tài liệu đang mở"], 0, "Mẹo P1 trang 21: Ctrl + 0 → Giãn khoảng cách dòng/đoạn mặc định.", ""], [2, "Sự khác nhau giữa lệnh File → Close và File → Exit (hoặc Alt + F4) là gì?", ["Close chỉ đóng văn bản đang mở; Exit (Alt + F4) đóng toàn bộ chương trình Word", "Close xóa luôn tệp; Exit chỉ lưu tệp", "Cả hai đều tắt máy tính", "Close mở tệp mới; Exit ẩn thước kẻ"], 0, "File → Close đóng riêng tài liệu hiện tại; File → Exit / Alt + F4 thoát hẳn Word.", ""], [2, "Trong Hình 1 (nhóm Clipboard Word của đề thi), công cụ số 7, 8, 9, 10 lần lượt là gì?", ["7: Paste | 8: Cut | 9: Copy | 10: Format Painter", "7: Copy | 8: Paste | 9: Format Painter | 10: Cut", "7: Undo | 8: Save | 9: Print | 10: New", "7: Cut | 8: Copy | 9: Paste | 10: Delete"], 0, "Cụm 4 số Hình 1: 7 = Paste (hiển thị từ bộ nhớ đệm), 8 = Cut (di chuyển vào bộ nhớ), 9 = Copy (sao chép), 10 = Format Painter (sao chép định dạng).", "figure"], [2, "Trong Hình 1 của Word, chọn văn bản rồi bấm công cụ số 16 dùng để làm gì?", ["Đổ màu nền (tô sáng) cho văn bản", "Chèn bảng biểu mới", "Ngắt trang văn bản", "Đổi hướng giấy ngang"], 0, "Công cụ 16 ở Hình 1 là tô màu nền/highlight chữ (nếu kết hợp Bold Italic ở Hình 3 → in đậm, in nghiêng và đổ màu nền).", "figure"], [2, "Trong Hình H2 / G2 của đề thi, công cụ số 2 và số 7 có chức năng gì?", ["2: Lưu tệp (Save) | 7: Xem văn bản trước khi in (Print Preview)", "2: Mở file mới | 7: Xóa file", "2: Tìm kiếm | 7: Chia cột", "2: Chèn ảnh | 7: Tạo mật khẩu"], 0, "Hình H2/G2: công cụ 2 = Save, công cụ 7 = Print Preview. Còn khi hỏi 'hủy lệnh vừa thực hiện' là Ctrl + Z hoặc công cụ số 2 trên thanh Undo.", "figure"], [2, "Để sao chép văn bản (Copy), cắt di chuyển vào bộ nhớ (Cut), tạo tệp mới (New) và hủy lệnh (Undo) ta nhấn?", ["Ctrl + C | Ctrl + X | Ctrl + N | Ctrl + Z", "Ctrl + V | Ctrl + C | Ctrl + O | Ctrl + Z", "Ctrl + C | Ctrl + S | Ctrl + N | Ctrl + Y", "Ctrl + X | Ctrl + V | Ctrl + S | Ctrl + A"], 0, "Ctrl+C (Copy), Ctrl+X (Cut), Ctrl+V (Paste), Ctrl+N (New), Ctrl+Z (Undo).", ""], [2, "Các bước tạo một bản Fax sử dụng mẫu có sẵn (Hình G2) bắt đầu bằng thao tác nào?", ["Bước 1: Tại H1 chọn New → Bước 3: Chọn mẫu Fax", "Vào Tab Mailings → chọn Envelopes", "Vào Tab Insert → chọn Symbols", "Nhấn tổ hợp Alt + F4"], 0, "Mẹo Hình G2 (P1 & P2): Tạo bản fax mẫu có sẵn → File → New → chọn mẫu Fax.", "figure"], [3, "Khi chia cột (More Columns), gõ Number of columns = 3, tích Line Between và Equal column width sẽ tạo ra gì?", ["Ba cột đều nhau và có đường kẻ dọc giữa các cột", "Ba cột không đều nhau, không đường kẻ", "Hai cột đều nhau có đường kẻ giữa", "Ba hàng bảng nối tiếp nhau"], 0, "Equal column width = cột đều nhau; Line Between = có đường kẻ dọc ngăn cách giữa các cột.", ""], [3, "Khi gõ Number of columns = 3 và BỎ dấu kiểm mục Equal column width thì kết quả là gì?", ["Ba cột không đều nhau", "Ba cột luôn đều nhau", "Tự động quay về 1 cột", "Xóa toàn bộ nội dung"], 0, "Bỏ tích Equal column width cho phép chỉnh độ rộng từng cột riêng (không bằng nhau).", ""], [3, "Để chia cột cho toàn bộ văn bản ta chọn Apply to → gì? Và mẫu chia cột gợi ý sẵn của Word gọi là gì?", ["Whole document | Presets", "This point forward | Margins", "Selected text | Leaders", "All pages | Columns Width"], 0, "Toàn văn bản → Whole document; mẫu chia cột có sẵn → Presets (sách in ghi nhầm 'Presers').", ""], [3, "Thụt đầu dòng 'First line' và 'Hanging' trong Paragraph → Special khác nhau thế nào?", ["First line thụt dòng đầu vào; Hanging thụt các dòng sau (giữ dòng đầu lồi ra)", "First line thụt cả đoạn vào; Hanging thụt dòng đầu", "Cả hai giống hệt nhau", "Hanging dùng để kẻ đường viền trang"], 0, "Tab Home → Paragraph → Special: First line (đoạn 1) thụt dòng đầu; Hanging (đoạn 2) thụt treo từ dòng thứ hai trở đi.", ""], [3, "Để căn tab cho cột 'Tên hàng' và cột 'Đơn giá / Thành tiền' theo đề thi (Đoạn 2), ta chọn Alignment nào?", ["Tên hàng: Left (Leader 2) | Đơn giá/Thành tiền: Decimal (Leader 3 hoặc 4)", "Tên hàng: Right | Đơn giá: Center", "Tên hàng: Decimal | Đơn giá: Left", "Cả hai đều chọn Bar"], 0, "Chữ/Tên hàng căn Left; tiền/số thập phân (Đơn giá, Thành tiền) căn Decimal để thẳng dấu phẩy/chấm.", ""], [3, "Để đổi đơn vị đo của Word từ Inches sang cm, bật thanh cuộn dọc/ngang hoặc thước dọc ta vào đâu?", ["File → Options → Advanced → Display", "Home → Paragraph → Indents", "Insert → Symbols → Symbol", "Table Tools → Layout → Sort"], 0, "Trong Display có đổi đơn vị đo, Vertical/Horizontal Scroll bar và Show vertical ruler in Print Layout view. (Lưu ý: với riêng Hình B23 ở P1 trang 13 đáp án là 'Không có đáp án đúng').", "errata"], [3, "Để bật/tắt thanh thước kẻ Ruler nhanh trong cửa sổ Word, ta thao tác thế nào?", ["Tab View → tích chọn Ruler trong nhóm Show", "Tab Insert → chọn Header", "Tab Mailings → chọn Rules", "Tab Design → chọn Page Color"], 0, "Thanh thước kẻ nằm ở Tab View → nhóm Show → tích chọn Ruler.", ""], [3, "Đặt lề văn bản trên 3 cm, dưới 2 cm, trái 2,5 cm, phải 2,7 cm tương ứng 4 ô nào trong Margins?", ["Top (trên), Bottom (dưới), Left (trái), Right (phải)", "Left (trên), Right (dưới), Top (trái), Bottom (phải)", "Portrait (trên), Landscape (dưới), Header (trái), Footer (phải)", "Width (trên), Height (dưới), Size (trái), Gutter (phải)"], 0, "Page Layout / Layout → Page Setup → Margins: Top (trên), Bottom (dưới), Left (trái), Right (phải). Chọn khổ giấy ở Size, chọn hướng giấy ở Orientation.", ""], [3, "Trong Orientation (hướng giấy in), 'Portrait' và 'Landscape' có nghĩa là gì?", ["Portrait: giấy dọc | Landscape: giấy ngang", "Portrait: giấy ngang | Landscape: giấy dọc", "Portrait: in chẵn | Landscape: in lẻ", "Cả hai đều chỉ khổ A4"], 0, "Portrait = dọc; Landscape = ngang.", ""], [3, "Trong hộp thoại Print, ô Pages gõ `1, 4, 7-10` sẽ in những trang nào?", ["In các trang 1, 4 và liên tiếp từ trang 7 đến trang 10", "Chỉ in trang 1 đến 4 và trang 10", "In tất cả 10 trang", "Báo lỗi cú pháp"], 0, "Dấu phẩy `,` ngăn các trang rời; dấu gạch `-` chọn dải trang liên tiếp (vd: `4-7` in từ trang 4 đến 7).", ""], [3, "Các tùy chọn `Only Print Even Pages`, `Only Print Odd Pages`, `Print Selection`, `Print Current Page` dùng để làm gì?", ["In trang chẵn | In trang lẻ | In vùng bôi đen | In trang hiện tại", "In tất cả | In trang bìa | In 2 mặt | In nháp", "In trang lẻ | In trang chẵn | In trang đầu | In trang cuối", "Đổi khổ giấy | Đặt lề | Xem trước | Đóng file"], 0, "Even = chẵn, Odd = lẻ, Selection = vùng đang đánh dấu, Current Page = trang hiện tại. Muốn nhân thành 3 hoặc 10 bản → gõ số bản vào ô Copies (mục 1).", ""], [3, "Để in hai trang văn bản lên cùng một tờ giấy và chọn đúng máy in khi kết nối nhiều máy ta chọn mục nào?", ["2 Pages Per Sheet (mục 6) | mục Printer chọn tên máy in", "Only Print Even Pages | mục Orientation", "Print Current Page | mục Margins", "Print Selection | mục Size"], 0, "In 2 trang/tờ → 2 Pages Per Sheet; chỉ định máy in → mục Printer → chọn tên máy in.", ""], [3, "Để đổ màu nền cho cả trang văn bản và tạo đường viền trang, ta vào Tab Design (hoặc Page Layout) chọn lệnh nào?", ["Page Color (đổ màu nền) và Page Borders (đường viền)", "Shape Fill và Shadow Effects", "Shading và Merge Cells", "Margins và Orientation"], 0, "Nhóm Page Background gồm Page Color (nền trang) và Page Borders (viền trang).", ""], [3, "Để chèn ký tự đặc biệt (biểu tượng) vào văn bản Word, ta thao tác thế nào?", ["Tab Insert → nhóm Symbols → Symbol", "Tab View → nhóm Show → Ruler", "Tab Mailings → Start Mail Merge", "Tab Home → Paragraph → Sort"], 0, "Chèn ký tự đặc biệt luôn nằm tại Tab Insert → nhóm Symbols → Symbol.", ""], [3, "Trong hộp thoại Find and Replace, lệnh `Replace`, `Replace All` và `Go To` khác nhau thế nào?", ["Replace: thay vị trí đầu tiên | Replace All: thay toàn bộ | Go To: nhảy tới đúng trang/dòng (vd: 32)", "Cả ba đều chỉ tìm kiếm mà không sửa", "Go To dùng để xóa dòng; Replace dùng để in", "Replace All chỉ đổi font chữ"], 0, "Go To → `Go to what` chọn Page hoặc Line → `Enter page/line number` gõ 32 → Go To.", ""], [3, "Trong Header & Footer (Hình I3), công cụ số 1, 2, 6–7 và 10 lần lượt có chức năng gì?", ["1: Số/Tổng số trang | 2: Ngày giờ | 6–7: Chuyển Header ↔ Footer | 10: Ẩn hiện nội dung văn bản", "1: Chèn ảnh | 2: Xóa trang | 6–7: In ấn | 10: Tạo bảng", "1: Đổi màu | 2: Căn giữa | 6–7: Chia cột | 10: Đóng Word", "1: Lưu | 2: Mở | 6–7: Tìm kiếm | 10: Sắp xếp"], 0, "Cụm 4 số vàng Hình I3: 1 (số/tổng trang), 2 (ngày giờ), 6 & 7 (chuyển qua lại Header/Footer), 10 (ẩn hiện nội dung nền).", "figure"], [3, "Trong bảng Word (Table Tools), công thức tính tổng cột phía trên và giá trị lớn nhất D2:D5 (Hình E12) là gì?", ["=SUM(ABOVE) và =MAX(D2:D5) (kết quả 10)", "=AVG(LEFT) và =MIN(D2:D5)", "=COUNT(BELOW) và =SUM(D2:D5)", "=TOTAL(TOP) và =HIGH(D2:D5)"], 0, "Table Tools → Layout → nhóm Data → Formula (sách in nhầm 'Formular'). Theo Hình E12, Max(D2:D5) cho kết quả 10.", "figure"], [3, "Khi sắp xếp dữ liệu trong bảng (Sort – công cụ 17), `Ascending` và `Header row` có tác dụng gì?", ["Ascending: sắp xếp tăng dần | Header row: giữ nguyên dòng tiêu đề không bị sắp xếp", "Ascending: giảm dần | Header row: xóa dòng đầu", "Ascending: gộp ô | Header row: tách bảng", "Cả hai dùng để đổ màu ô"], 0, "Table Tools → Layout → Data → Sort: chọn Ascending (tăng dần) và tích Header row nếu có dòng tiêu đề.", ""], [3, "Trong bảng Word, `Align Top Left`, `Align Center`, `Align Bottom Right` và `Shading` dùng để làm gì?", ["Căn góc trên-trái, chính giữa, góc dưới-phải ô | Shading: đổ màu nền ô", "Xóa dòng, xóa cột, xóa bảng | Shading: gộp ô", "Tách ô | Shading: kẻ khung trang", "Tạo mục lục | Shading: chèn số trang"], 0, "Căn chữ trong ô nằm ở Table Tools → Layout → Alignment; đổ màu nền ô nằm ở Table Tools → Design → Shading.", ""], [3, "Trong bảng Word của đề thi, công cụ số 11, số 12 và chèn bản ghi giữa hàng 3–4 tương ứng thao tác nào?", ["11: Gộp ô (Merge Cells) | 12: Tách ô (Split Cells) | Chọn hàng 3 → công cụ 8 (chèn hàng dưới)", "11: Xóa bảng | 12: Đổi màu | Chọn hàng 1 → Delete", "11: Căn trái | 12: Căn phải | Chọn hàng 4 → Sort", "11: In đậm | 12: In nghiêng | Chọn hàng 3 → Copy"], 0, "Ghi nhớ cụm số bảng: 11 = gộp ô (Merge), 12 = tách 1 ô thành nhiều ô (Split), chèn bản ghi giữa hàng 3–4 = chọn hàng 3 + công cụ 8.", "figure"], [3, "Để chuyển dữ liệu từ bảng (Table) sang văn bản thường (Text), ta thực hiện thao tác nào?", ["Chọn Table → Table Tools → Layout → Convert to Text → chọn Tab", "Chọn Table → Delete Table", "Chọn Table → Insert → Columns", "Chọn Table → Home → Paste"], 0, "Convert to Text biến bảng thành văn bản ngăn cách bằng Tab (hoặc dấu ngắt đoạn — theo Hình T1 chọn đáp án dài nhất).", ""], [3, "Để xóa bảng, xóa cột hoặc xóa dòng đang chọn trong Word, ta thao tác ở đâu?", ["Tab Table Tools → Layout → Delete (Delete Table / Delete Columns / Delete Rows)", "Tab Insert → Remove Table", "Tab View → Hide Table", "Tab Review → Reject Change"], 0, "Tất cả lệnh xóa thành phần bảng đều nằm ở Table Tools → Layout → nhóm Rows & Columns → Delete.", ""], [3, "Khi không kẻ đường viền cho bảng nhưng vẫn muốn thấy đường lưới mờ để dễ nhập liệu, ta vào đâu?", ["Tab Table Tools → Tab Layout → View Gridlines", "Tab Design → Page Color", "Tab Insert → Page Break", "Tab File → Close"], 0, "Mẹo P1 trang 11: Khi không kẻ đường viền cho bảng → Table Tools → Layout (bật View Gridlines).", ""], [4, "Để trộn thư hàng loạt (Letters) hoặc tạo bì thư/nhãn (Envelopes) bằng Mail Merge, ta vào Tab nào?", ["Mailings → Start Mail Merge (Letters / Envelopes)", "Insert → Header & Footer", "Page Layout → Margins", "Review → Spelling & Grammar"], 0, "Mọi quy trình trộn thư đều bắt đầu từ Tab Mailings → Start Mail Merge.", ""], [4, "Trong quy trình trộn thư (Hình g11), công cụ số 1, 2, 7 và 8 lần lượt có chức năng gì?", ["1: Kiểu tài liệu gốc | 2: Chọn/tạo dữ liệu nguồn | 7: Chèn trường trộn | 8: Xem trước danh sách", "1: In ngay | 2: Xóa file | 7: Đổi màu | 8: Chia cột", "1: Vẽ hình | 2: Chèn bảng | 7: Đánh số trang | 8: Lưu PDF", "1: Kiểm tra lỗi | 2: Xuất PDF | 7: WordArt | 8: Phóng to"], 0, "Bộ 4 số Mail Merge (Hình g11): 1 (Start Mail Merge), 2 (Select Recipients), 7 (Insert Merge Field), 8 (Preview Results).", "figure"], [4, "Hai lệnh `Auto Check for Errors` và `Edit Individual Documents` khi trộn thư có tác dụng gì?", ["Kiểm tra lỗi khi trộn thư | Xuất tất cả bản ghi đã trộn sang một văn bản mới", "Xóa dữ liệu nguồn | Đóng Word không lưu", "Đặt mật khẩu thư | Gửi qua máy fax", "Chia cột lá thư | Đổi hướng giấy"], 0, "Auto Check for Errors kiểm tra lỗi trường trộn; Edit Individual Documents tách toàn bộ kết quả trộn ra file Word mới.", ""], [4, "Hai cách đúng để đặt mật khẩu bảo vệ (và cách gỡ mật khẩu) cho file Word là gì?", ["File → Info → Protect Document → Encrypt with Password (hoặc Save As → Tools); gỡ bằng cách xóa trắng Password → OK", "File → Print → Password", "Home → Font → Lock", "View → Macros → Encrypt"], 0, "Đặt mật khẩu qua Info → Protect Document hoặc Save As → Tools; gỡ mật khẩu bằng cách mở lại ô Password, xóa trắng rồi OK.", ""], [4, "Trong xử lý đối tượng đồ họa, `Group` và `Ungroup` nằm ở đâu và có chức năng gì?", ["Drawing Tools Format → Arrange → Group (nhóm đối tượng) / Ungroup (tách nhóm)", "Insert → Table → Group", "Home → Paragraph → Ungroup", "View → Show → Arrange"], 0, "Chọn các hình → chuột phải → Group hoặc vào Drawing Tools Format → Arrange → Group / Ungroup.", ""], [4, "Cặp lệnh `Flip Horizontal` và `Flip Vertical` khác nhau thế nào?", ["Flip Horizontal: lật theo chiều ngang | Flip Vertical: lật theo chiều dọc", "Flip Horizontal: xoay 90° | Flip Vertical: phóng to", "Flip Horizontal: đổ bóng | Flip Vertical: xóa viền", "Cả hai đều đưa hình lên trên cùng"], 0, "Horizontal = ngang (trái ↔ phải); Vertical = dọc (trên ↕ dưới).", ""], [4, "Theo chuẩn Word/PowerPoint (đúng theo P1), mục `Align Middle` ở Hình 4 có chức năng gì?", ["Căn các hình thẳng hàng ở giữa theo chiều dọc", "Căn các hình thẳng hàng ở giữa theo chiều ngang", "Giãn đều khoảng cách ngang", "Đưa hình lên lớp trên cùng"], 0, "⚠️ Lỗi in P2 trang 15: P2 in nhầm 'theo chiều ngang'. Chuẩn (đúng theo P1 trang 12): Align Middle = giữa chiều dọc; Align Center = giữa chiều ngang.", "errata"], [4, "Hai lệnh `Distribute Vertically` và `Distribute Horizontally` dùng để làm gì?", ["Giãn đều khoảng cách giữa các hình theo chiều dọc | theo chiều ngang", "Xóa hình theo chiều dọc | theo chiều ngang", "Lật hình theo chiều dọc | theo chiều ngang", "Đổ màu nền dọc | ngang"], 0, "Distribute = phân bổ/giãn đều khoảng cách (Vertically = dọc, Horizontally = ngang).", ""], [4, "Các hiệu ứng `Shadow Effects`, `Glow`, `3-D Rotation` và `Shape Fill` lần lượt làm gì?", ["Đổ bóng | Tỏa sáng | Hiệu ứng xoay 3D | Đổ màu nền cho hình", "Đổi font | Xóa hình | Gộp nhóm | Chèn âm thanh", "Tạo viền trang | Căn giữa chữ | Đặt mật khẩu | Chia cột", "Xoay ngang | Lật dọc | In màu | Ngắt trang"], 0, "Shape Effects gồm Shadow (bóng đổ), Glow (tỏa sáng), 3-D Rotation (xoay 3D); còn Shape Fill là tô màu nền hình.", ""], [4, "Để đưa một hình tròn lên lớp trên cùng ta chọn lệnh nào? (Và lưu ý câu hình vuông ở Hình K2)", ["Bring to Front (với câu hình vuông ở Hình K2 đáp án là 'Cả hai đáp án đều đúng')", "Send to Back", "Flip Vertical", "Ungroup"], 0, "Bring to Front đưa hình lên lớp trên cùng; lưu ý đề có câu riêng về hình vuông (Hình K2) có 2 cách nên chọn 'Cả hai đáp án đều đúng'.", "figure"], [4, "Theo Hình K1 trong đề thi, công cụ số 6 và số 8 trong Word dùng để chèn đối tượng nào?", ["Công cụ 6: Hộp văn bản (Text Box) | Công cụ 8: Chữ nghệ thuật (WordArt)", "Công cụ 6: Bảng biểu | Công cụ 8: Biểu đồ", "Công cụ 6: Hình tròn | Công cụ 8: Hình vuông", "Công cụ 6: Công thức | Công cụ 8: Âm thanh"], 0, "Nhớ cặp số Hình K1: 6 = Text Box, 8 = WordArt.", "figure"], [5, "Phím tắt trình chiếu PowerPoint từ slide ĐẦU TIÊN (From Beginning) và từ slide HIỆN TẠI (From Current Slide) là?", ["F5 (từ đầu) | Shift + F5 (từ hiện tại)", "Shift + F5 (từ đầu) | F5 (từ hiện tại)", "Ctrl + F5 | Alt + F5", "F2 | F12"], 0, "F5 = From Beginning (công cụ 1 ở Hình E24); Shift + F5 = From Current Slide.", ""], [5, "Chế độ `Normal View` (công cụ 1) và `Slide Sorter View` (công cụ 2) khác nhau thế nào?", ["Normal View: soạn từng slide | Slide Sorter View: xem dạng lưới nhiều slide để sắp xếp", "Normal View: ẩn slide | Slide Sorter View: xóa slide", "Cả hai đều chỉ để trình chiếu toàn màn hình", "Slide Sorter View dùng để gõ công thức"], 0, "Hình 1 PowerPoint: 1 = Normal View, 2 = Slide Sorter View.", "figure"], [5, "Để ẩn một slide đang thiết kế khi trình chiếu, ta dùng lệnh nào (và số hiệu công cụ tương ứng)?", ["Tab Slide Show → Hide Slide (hoặc Công cụ số 6 ở hình trên)", "Tab Design → Format Background", "Tab Home → Delete", "Tab Insert → Hyperlink"], 0, "Hide Slide ẩn slide khỏi buổi trình chiếu mà không xóa slide đó khỏi file.", "figure"], [5, "Tạo tệp trình diễn mới trong Hình K11: các mục số 1, 4 và 5 lần lượt là gì?", ["1: Blank presentation (trống) | 4: Theo Theme | 5: Templates từ Microsoft Office Online", "1: Xóa slide | 4: Đóng file | 5: In ngay", "1: In trắng đen | 4: Tạo bảng | 5: Chèn nhạc", "1: Lưu PDF | 4: Chèn video | 5: Đổi ngôn ngữ"], 0, "Bộ 3 số Hình K11: 1 = Blank presentation, 4 = Themes, 5 = Templates Online.", "figure"], [5, "Theo Hình N22 (chọn khuôn dạng Slide), dạng 1 và dạng 2 khác nhau thế nào?", ["Dạng 1: khuôn tiêu đề chính + phụ nhỏ hơn | Dạng 2: 1 dòng tiêu đề chính + 1 hộp văn bản cấp thấp hơn", "Dạng 1: chèn video | Dạng 2: chèn âm thanh", "Dạng 1: xóa nền | Dạng 2: in 2 trang", "Cả hai đều là slide trắng hoàn toàn"], 0, "Mẹo Hình N22 (P1 trang 5 & P2 trang 10): Dạng 1 = Title Slide; Dạng 2 = Title and Content (1 tiêu đề + 1 hộp văn bản).", "figure"], [5, "Để đổi bố cục slide (Hình N11), đổi nền slide và nhân đôi slide ta dùng 3 lệnh nào?", ["Layout | Format Background | Duplicate Slide", "Margins | Page Color | Cut", "Sort | Formula | Delete", "Hide Slide | Trigger | Hyperlink"], 0, "Hình N11: đổi thiết kế bố cục → Layout; áp dụng nền tự chọn → Format Background; nhân đôi → Duplicate Slide.", ""], [5, "Phân biệt Tab `Transitions` và Tab `Animations` trong PowerPoint?", ["Transitions: hiệu ứng chuyển giữa các trang slide | Animations: hiệu ứng cho từng đối tượng trên slide", "Transitions: đổi màu chữ | Animations: lưu file", "Cả hai đều chỉ áp dụng cho âm thanh", "Transitions: chèn bảng | Animations: in ấn"], 0, "Transitions = hiệu ứng chuyển trang slide; Animations = hiệu ứng đối tượng (chữ, hình, biểu đồ).", ""], [5, "Trong bảng hiệu ứng Animations (Hình M12), nhóm 2 (Entrance), nhóm 3 (Emphasis), nhóm Exit và số 8 là gì?", ["2: Xuất hiện | 3: Nhấn mạnh | Exit: Ẩn đi sau hiệu ứng | 8: Gỡ bỏ hiệu ứng", "2: Xóa slide | 3: Đổi nền | Exit: Đóng app | 8: In ngay", "Cả 4 đều chỉ phát âm thanh", "2: Gộp hình | 3: Lật dọc | Exit: Chia cột | 8: Lưu file"], 0, "Hình M12: Nhóm 2 = Entrance (vào), Nhóm 3 = Emphasis (nhấn mạnh), Add Animation → Exit (ẩn đi), số 8 = gỡ hiệu ứng, số 6 = xem thêm hiệu ứng khác.", "figure"], [5, "Trong Hình M13 (hộp thoại Animation), các số 1, 4 và 5 tương ứng chức năng nào?", ["1: Quy định cách điều khiển đối tượng | 4: Diễn ra liền sau hiệu ứng trước | 5: Mở tùy chọn hiệu ứng nâng cao", "1: Xóa slide | 4: Chèn ảnh | 5: Lưu tệp", "1: Đổi font | 4: In trang chẵn | 5: Gộp ô", "1: Chèn âm thanh | 4: Ẩn slide | 5: Thoát"], 0, "Thuộc bộ 3 số Hình M13: 1 (điều khiển chạy), 4 (After Previous – liền sau), 5 (Effect Options nâng cao).", "figure"], [5, "Trong Hình B12 (Timing hiệu ứng), số 1, số 2 và số 3 có chức năng gì?", ["1: Chọn On Click (nhấn chuột mới xuất hiện) | 2: Thiết lập thời gian chờ trước hiệu ứng | 3: Thời gian chạy tự động mỗi đối tượng", "1: In ấn | 2: Đổi tên | 3: Xóa hiệu ứng", "1: Blank Slide | 2: Theme | 3: Template", "1: Normal | 2: Sorter | 3: Slide Show"], 0, "Thuộc bộ 3 số Hình B12: 1 (On Click), 2 (Delay – chờ trước hiệu ứng, hoặc chọn 2/4 → OK), 3 (thời gian chạy tự động).", "figure"], [5, "Trong Hình D14 (Effect Options), các mục `Sound`, `Direction`, `After Animation` và `All at once` dùng để làm gì?", ["Âm thanh kèm theo | Hướng xuất hiện | Thay đổi sau hiệu ứng | Xuất hiện toàn bộ chữ cùng lúc", "Đặt lề | Hướng giấy | Khổ giấy | Số bản in", "Căn trái | Căn giữa | Căn phải | Căn đều", "Gộp ô | Tách ô | Sắp xếp | Công thức"], 0, "Hình D14 & Hình 4: Sound (âm thanh), Direction (hướng), After Animation (sau hiệu ứng), Animate text → All at once.", "figure"], [5, "Khi tạo hiệu ứng cho biểu đồ (Chart Animation – Hình F11), `As one object` và `By Category` khác nhau thế nào?", ["As one object: cả biểu đồ hiện 1 lần | By Category: hiện lần lượt theo từng nhóm (Hà Nội → Đà Nẵng → TP.HCM)", "As one object: xóa biểu đồ | By Category: đổi sang bảng", "Cả hai đều hiện cùng lúc", "By Category chỉ dùng để in màu"], 0, "Mẹo Hình F11: 1 lần duy nhất → `As one object`; lần lượt từng nhóm địa danh → `By Category`.", "figure"], [5, "Để chèn một đoạn ÂM THANH (Audio) từ máy tính vào Slide (Hình L31), thao tác ĐÚNG là gì?", ["Insert → Audio → Audio from File...", "Insert → Video → Video from File...", "Insert → SmartArt → Hierarchy", "Insert → Symbols → Symbol"], 0, "⚠️ Lỗi in P2 trang 5: P2 chép nhầm 'Video from File' cho câu âm thanh! Đúng (theo P1 trang 6): âm thanh → Audio from File; phim → Video from File.", "errata"], [5, "Để chèn một đoạn PHIM (Video) từ máy tính vào Slide (Hình L31), ta chọn thao tác nào?", ["Insert → Video → Video from File...", "Insert → Audio → Audio from File...", "Insert → Picture → Clip Art", "Design → Format Background"], 0, "Chèn phim/video → Insert → Video → Video from File.", ""], [5, "Để chèn sơ đồ tổ chức vào Slide, ta thực hiện thao tác nào?", ["Tab Insert → SmartArt → Hierarchy → chọn một dạng sơ đồ", "Tab Design → Format Background", "Tab Slide Show → Hide Slide", "Tab Mailings → Envelopes"], 0, "Sơ đồ tổ chức trong PowerPoint luôn chọn Insert → SmartArt → Hierarchy (sách in nhầm 'Hierachy').", ""], [5, "Trong phần Hyperlink / Action của PowerPoint, `Next Slide`, `First Slide` và `Custom Slide Show` dùng làm gì?", ["Chuyển tới slide kế tiếp | Về slide đầu tiên | Thiết lập lại thứ tự trình diễn riêng", "Thoát PowerPoint | Xóa slide | Ẩn thanh công cụ", "Mở file Word | In slide | Đặt mật khẩu", "Chèn nhạc | Tạo bảng | Đổi font"], 0, "Hyperlink: Next Slide (slide tiếp), First Slide (slide đầu); Hình k33 liên kết File/Web → Chọn 1; thiết lập thứ tự trình diễn → Custom Slide Show.", ""], [5, "Trong Hình K23 (Trigger & Action), các lựa chọn số 1, số 2 và số 3 tương ứng điều gì?", ["1: Hiệu ứng âm thanh đi kèm | 2: Tạo liên kết/điều khiển hành động | 3: Chọn vị trí cần liên kết đến (Trigger)", "1: Lưu file | 2: In file | 3: Đóng file", "1: Chèn bảng | 2: Chia cột | 3: Đặt lề", "1: Bình thường | 2: Lưới | 3: Trình chiếu"], 0, "Bộ 3 số Hình K23 (P1 trang 20): 1 (âm thanh đi kèm), 2 (liên kết/điều khiển hành động), 3 (vị trí liên kết khi tạo Trigger).", "figure"], [5, "Trên thanh công cụ Recording (Hình E24), công cụ số 1 và công cụ số 9 có chức năng gì?", ["1: Trình diễn từ slide đầu tiên | 9: Di chuyển sang đối tượng kế tiếp", "1: Xóa slide | 9: Đóng PowerPoint", "1: Chèn chữ nghệ thuật | 9: Đổ màu nền", "1: Lưu bản sao | 9: Đặt mật khẩu"], 0, "Mẹo Hình E24 (P1 trang 8 & 22): số 1 = trình diễn từ slide đầu; số 9 = di chuyển sang đối tượng kế tiếp.", "figure"], [5, "Để chọn các nhóm hiệu ứng cho đối tượng từ bảng điều khiển bên phải (Hình 1 PowerPoint), ta mở mục nào?", ["Animation Pane", "Format Background", "Slide Sorter", "Mail Merge"], 0, "Animation Pane hiển thị và quản lý toàn bộ danh sách hiệu ứng trên slide.", ""], [5, "Để thiết lập thời gian chuyển từ slide này sang slide khác (Hình 1 Transitions), tài liệu ghi chọn các mục nào?", ["Chọn 2 và 3 (và ở mục chuyển giữa đối tượng thì chọn 2)", "Chọn 1 và 8", "Chọn 6 và 7", "Chọn 10 và 12"], 0, "Mẹo Hình 1 Transitions (P1 trang 18): thiết lập thời gian chuyển slide → Chọn 2 và 3.", "figure"]], "rules": [{"title": "1. Nhị phân & Đơn vị (Không cần học vẹt)", "color": "indigo", "items": ["Thuộc dãy trọng số vàng: <b>128 – 64 – 32 – 16 – 8 – 4 – 2 – 1</b>.", "Đổi 10 → 2: tách thành tổng các số trong dãy (vd: <b>37 = 32+4+1 → 100101</b>). Chia 2 lấy dư đọc <b>từ dưới lên</b>.", "<b>AND</b>: cả 2 bit = 1 mới ra 1 | <b>OR</b>: chỉ cần 1 bit = 1 là ra 1.", "Đơn vị nhỏ → lớn: <b>Bit → Byte → KB → MB → GB → TB → PB</b> (1 Byte = 8 Bit; 1 GB = 1024 MB)."]}, {"title": "2. Bảng mã & Font chữ tiếng Việt", "color": "teal", "items": ["Font có dấu chấm đầu <b>.Vn...</b> (<code>.VnTime</code>, <code>.VnArabia</code>) ⇒ <b>TCVN3</b>.", "Font phổ thông <b>Arial, Times New Roman</b> ⇒ <b>Unicode</b>.", "Font có đầu <b>VNI-...</b> (<code>VNI-Times</code>) ⇒ <b>VNI Windows</b> (không hợp Unicode & TCVN3).", "Tự động viết HOA không cần Caps Lock ⇒ <b>.VnTimeH</b> (nếu đề thiếu thì chọn <i>Không có đáp án đúng</i>)."]}, {"title": "3. Bộ Phím tắt Word & Windows hay ra nhất", "color": "sky", "items": ["Căn lề: <b>Ctrl+L</b> (Trái–12) | <b>Ctrl+E</b> (Giữa–13) | <b>Ctrl+R</b> (Phải–14) | <b>Ctrl+J</b> (Đều 2 bên).", "Biên tập: <b>Ctrl+C</b> (Copy–9) | <b>Ctrl+X</b> (Cut–8) | <b>Ctrl+V</b> (Paste–7) | <b>Ctrl+Z</b> (Undo–2).", "Di chuyển/Chọn: <b>Ctrl+Home</b> (đầu file) | <b>Ctrl+Shift+End</b> (chọn về cuối) | <b>Ctrl+←/→</b> (1 từ).", "Windows: <b>F2</b> (đổi tên) | <b>Delete</b> (thùng rác) | <b>Shift+Delete</b> (xóa hẳn) | <b>Ctrl</b> (chọn rời) | <b>Alt+F4</b> (thoát hẳn)."]}, {"title": "4. Cột, Thụt dòng, Lề & In ấn Word", "color": "amber", "items": ["Chia cột: <b>Equal column width</b> (đều nhau) | <b>Line Between</b> (có đường kẻ) | <b>Whole document</b> (cả file).", "Thụt dòng: <b>First line</b> (dòng đầu – đoạn 1) | <b>Hanging</b> (từ dòng 2 – đoạn 2).", "Lề & Giấy: <b>Top/Bottom/Left/Right</b> | <b>Portrait</b> (dọc) | <b>Landscape</b> (ngang).", "In ấn: <b>Even</b> (chẵn) | <b>Odd</b> (lẻ) | <b>Selection</b> (vùng bôi đen) | <b>Current</b> (trang hiện tại) | <code>1, 4, 7-10</code>."]}, {"title": "5. Bảng Word, Trộn thư & Đồ họa", "color": "pink", "items": ["Bảng: <b>Sum(Above)</b> (tổng trên) | <b>Max(D2:D5)=10</b> | <b>Ascending</b> (tăng dần) | <b>Header row</b> (giữ tiêu đề) | <b>Shading</b> (nền ô).", "Mail Merge: Tab <b>Mailings → Start Mail Merge</b> | <b>Auto Check for Errors</b> (kiểm lỗi) | <b>Edit Individual Documents</b> (xuất file mới).", "Đồ họa: <b>Flip Horizontal</b> (lật ngang) | <b>Flip Vertical</b> (lật dọc) | <b>Bring to Front</b> (lên trên cùng) | <b>Group/Ungroup</b>.", "Hiệu ứng hình: <b>Shadow</b> (bóng đổ) | <b>Glow</b> (tỏa sáng) | <b>3-D Rotation</b> (xoay 3D) | <b>Shape Fill</b> (màu nền)."]}, {"title": "6. PowerPoint & Hiệu ứng trình chiếu", "color": "violet", "items": ["Trình chiếu: <b>F5</b> (từ đầu) | <b>Shift+F5</b> (từ hiện tại) | <b>Hide Slide</b> (ẩn) | <b>Duplicate Slide</b> (nhân đôi).", "Hiệu ứng: <b>Transitions</b> (chuyển trang slide) | <b>Animations</b> (đối tượng: 2-Entrance, 3-Emphasis, Exit).", "Biểu đồ (F11): <b>As one object</b> (cả biểu đồ 1 lần) | <b>By Category</b> (từng nhóm Hà Nội → Đà Nẵng...).", "Chèn đối tượng: Âm thanh ⇒ <b>Audio from File</b> | Phim ⇒ <b>Video from File</b> | Sơ đồ tổ chức ⇒ <b>SmartArt → Hierarchy</b>."]}], "figures": [["Hình D1 — Màn hình Windows Desktop", ["1 = Menu Start (truy lục & khởi động ứng dụng)", "2 = Quick Launch", "3 = Shortcut (biểu tượng lối tắt)", "4 = Desktop", "5 = Taskbar (thanh tác vụ)"]], ["Hình 1 — Thanh công cụ Word (Clipboard & Căn lề)", ["7 = Paste (hiển thị từ bộ nhớ đệm)", "8 = Cut (di chuyển vào bộ nhớ)", "9 = Copy (sao chép vào bộ nhớ)", "10 = Format Painter (sao chép định dạng)", "12 = Trái (Ctrl+L) | 13 = Giữa (Ctrl+E) | 14 = Phải (Ctrl+R) | 16 = Tô nền chữ"]], ["Hình I3 — Header & Footer", ["1 = Chèn số trang / tổng số trang", "2 = Chèn ngày giờ", "6, 7 = Chuyển qua lại giữa Header ↔ Footer", "10 = Ẩn / hiện nội dung văn bản nền"]], ["Hình H2 / G2 — Thanh truy cập nhanh & Mẫu Fax", ["Công cụ 2 = Lưu tệp (Save)", "Công cụ 7 = Xem văn bản trước khi in (Print Preview)", "Tạo bản Fax mẫu (G2): B1 chọn New → B3 chọn mẫu Fax"]], ["Hình g11 — Quy trình Trộn thư (Mail Merge)", ["1 = Bắt đầu kiểu tài liệu gốc (Start Mail Merge)", "2 = Chọn hoặc tạo dữ liệu nguồn (Select Recipients)", "7 = Chèn trường dữ liệu vào văn bản (Insert Merge Field)", "8 = Xem trước thông tin danh sách (Preview Results)"]], ["Hình K1 / K2 — Vẽ, Chèn & Sắp xếp hình", ["K1 — Số 6 = Hộp văn bản (Text Box)", "K1 — Số 8 = Chữ nghệ thuật (WordArt)", "K2 — Align Middle = Căn giữa theo chiều DỌC", "K2 — Đưa hình vuông lên trên cùng = Cả hai đáp án đều đúng"]], ["Hình K11 — Tạo tệp PowerPoint mới", ["1 = Blank presentation (tệp trống)", "4 = Tạo theo Theme có sẵn", "5 = Tạo từ Templates (Microsoft Office Online)"]], ["Hình N22 / N11 — Khuôn dạng & Bố cục Slide", ["N22 — Dạng 1 = Tiêu đề chính + phụ nhỏ hơn", "N22 — Dạng 2 = 1 dòng tiêu đề chính + 1 hộp văn bản cấp thấp hơn", "N11 — Đổi thiết kế Slide = Layout | Đổi nền = Format Background"]], ["Hình M12 / M13 — Nhóm & Tùy chọn Animations", ["M12: Nhóm 2 = Entrance | Nhóm 3 = Emphasis | Số 6 = Xem thêm | Số 8 = Gỡ hiệu ứng", "M13: Số 1 = Cách điều khiển | Số 4 = Liền sau hiệu ứng trước | Số 5 = Tùy chọn nâng cao"]], ["Hình B12 / K23 — Thời gian, Trigger & Liên kết", ["B12: Số 1 = On Click | Số 2 = Thời gian chờ trước hiệu ứng | Số 3 = Tự chạy mỗi đối tượng", "K23: Số 1 = Âm thanh đi kèm | Số 2 = Tạo liên kết hành động | Số 3 = Vị trí liên kết Trigger"]], ["Hình F11 / D14 / E12 — Biểu đồ, Âm thanh & Công thức", ["F11 (Biểu đồ): As one object (1 lần) | By Category (Hà Nội → Đà Nẵng → TP.HCM)", "D14 (Hiệu ứng): Sound | Direction | After Animation | All at once", "E12 (Bảng Word): B2 gõ Max(D2:D5) = 10 | B1 gõ Sum(Above)"]], ["Hình E24 / Bảng Word (11, 12, 17)", ["E24: Số 1 = Trình diễn từ slide đầu | Số 9 (Recording) = Sang đối tượng kế tiếp", "Bảng Word: Số 11 = Gộp ô | Số 12 = Tách ô | Số 17 = Sắp xếp (Sort) | Chọn hàng 3 + số 8 = Chèn bản ghi"]]], "errata": [["Phép cộng nhị phân 11010 + 10110", "Cả P1 & P2 in: 11000 (= 24)", "Đúng: 110000 (= 48, vì 26 + 22 = 48)"], ["Phép cộng nhị phân 1111 + 1011", "Cả P1 & P2 in: 11110 (= 30)", "Đúng: 11010 (= 26, vì 15 + 11 = 26)"], ["Nhúng đoạn âm thanh (P2 trang 5)", "P2 in nhầm: Chọn Video → Video from File", "Đúng (theo P1 trang 6): Chọn Audio → Audio from File"], ["Mục Align Middle (P2 trang 15)", "P2 in nhầm: Căn giữa theo chiều ngang", "Đúng (theo P1 trang 12): Căn giữa theo chiều dọc"], ["Giãn dòng Ctrl + 5 / Double", "Sách in: 1,5 inches / 2 inches", "Đúng chuẩn Word: 1,5 dòng (lines) / 2 dòng (lines)"], ["2 câu gần giống về .VnTimeH", "Cả P1 & P2 ghi chú có 2 câu giống nhau", "Câu có đáp án .VnTimeH chọn .VnTimeH; câu thiếu chọn 'Không có đáp án đúng'"], ["Đổi đơn vị đo inches → cm (Hình B23)", "P2 trang 16: File→Options→Advanced→Display | P1 trang 13 (Hình B23): Không có đáp án đúng", "Nếu đề có đường dẫn Display thì chọn Display; nếu là câu kèm Hình B23 bị thiếu phương án thì chọn 'Không có đáp án đúng'"]], "cheatsheet": [["A", "Ấn phím Delete / Backspace", "Delete: xóa 1 ký tự bên phải dấu chèn | Backspace: xóa 1 ký tự phía trước (bên trái)", "Phím tắt", false], ["B", "Biểu thức 11001 AND 10111 / 110011 OR 10111", "10001 / 110111", "Nhị phân", false], ["B", "Biểu thức nhân nhị phân (1101*1001, 1011*1000, 1011*1011, 1011*1100, 1111*1011)", "1110101 | 1011000 | 1111001 | 10000100 | 10100101", "Nhị phân", false], ["B", "Biểu thức 1100 + 10111 / 1101 + 1111 / 1010 + 1101", "100011 / 11100 / 10111", "Nhị phân", false], ["B", "Biểu thức 11010 + 10110", "Đúng: 110000 (48) — Sách in ghi nhầm 11000", "Nhị phân", true], ["B", "Biểu thức 1111 + 1011", "Đúng: 11010 (26) — Sách in ghi nhầm 11110", "Nhị phân", true], ["B", "Biểu thức 1111+1101+1001 / 1111+1101+1011", "100101 (37) / 100111 (39)", "Nhị phân", false], ["B", "Bin / Oct / Dec / Hex", "Bin: 0,1 | Oct: 0–7 | Dec: 0–9 | Hex: 0–9, A–F", "Nhị phân", false], ["B", "Bộ nhớ ROM & RAM / CPU", "ROM & RAM: Primary memory | CPU: ALU, CU, Register", "Windows", false], ["C", "Các thiết bị màn hình, máy in, loa / bàn phím, chuột, máy quét", "Thiết bị ra / Thiết bị vào", "Windows", false], ["C", "Các hệ điều hành Windows tự nhận phần cứng", "Plug and Play", "Windows", false], ["C", "Chuyển đổi 18 / 25 / 28 / 33 / 37 / 56 (10 → 2)", "10010 | 11001 | 11100 | 100001 | 100101 | 111000", "Nhị phân", false], ["C", "Chuyển đổi 100000 / 100001 / 100010 (2 → 10)", "32 | 33 | 34", "Nhị phân", false], ["C", "Chọn đoạn văn bản, Number of Columns = 2 hoặc 3", "Tích Equal + Line Between: đều có đường kẻ | Bỏ Equal: không đều", "Word & Bảng", false], ["C", "Chọn văn bản, Ctrl + L / E / R / J", "L: trái (12) | E: giữa (13) | R: phải (14) | J: đều 2 bên", "Phím tắt", false], ["C", "Công cụ 1, 2, 6–7, 10 (Hình I3 – Header & Footer)", "1: Tổng trang | 2: Ngày giờ | 6,7: Chuyển Header↔Footer | 10: Ẩn hiện nền", "Word & Bảng", false], ["D", "Để căn/giãn hình đồ họa (Hình 4)", "Align Center (giữa ngang) | Align Middle (giữa dọc — P2 in nhầm!) | Distribute V/H", "Mail & Hình", true], ["D", "Để chèn Text Box / WordArt (Hình K1)", "Text Box: công cụ 6 | WordArt: công cụ 8", "Mail & Hình", false], ["D", "Để chọn khuôn dạng Slide (Hình N22)", "Dạng 1 (tiêu đề chính + phụ) | Dạng 2 (tiêu đề + hộp văn bản)", "PowerPoint", false], ["D", "Để dời xuống 1 trang màn hình / sang trang kế tiếp / ngắt trang", "Page Down | Ctrl + Page Down | Ctrl + Enter", "Phím tắt", false], ["D", "Để đổi tên / xóa vào thùng rác / xóa hẳn thư mục", "F2 | Delete | Shift + Delete", "Windows", false], ["D", "Để hiển thị phím tắt khi rê chuột (Hình B23)", "Show shortcut keys in ScreenTips", "Windows", false], ["D", "Để nhúng âm thanh / phim (Hình L31)", "Âm thanh: Audio from File (P2 in nhầm Video!) | Phim: Video from File", "PowerPoint", true], ["D", "Để trình diễn từ đầu / từ slide hiện tại", "F5 (From Beginning / E24 số 1) | Shift + F5 (From Current Slide)", "PowerPoint", false], ["D", "Để xóa bảng / cột / dòng", "Table Tools → Layout → Delete → Delete Table / Columns / Rows", "Word & Bảng", false], ["G", "Giả sử đặt lề trên / dưới / trái / phải", "Top | Bottom | Left | Right", "Word & Bảng", false], ["H", "Hai đối tượng 50 và 50000 (Hình A1)", "Thông tin / Thông tin số liệu", "Windows", false], ["H", "Hãy cho biết Ctrl + 5 / Double (giãn dòng)", "1,5 dòng / 2 dòng (sách in ghi nhầm 'inches')", "Phím tắt", true], ["H", "Hãy cho biết đối tượng 1–5 (Hình D1)", "1: Start | 2: Quick Launch | 3: Shortcut | 4: Desktop | 5: Taskbar", "Windows", false], ["H", "Hãy cho biết công cụ 7, 8, 9, 10 (Hình 1)", "7: Paste | 8: Cut | 9: Copy | 10: Format Painter", "Phím tắt", false], ["H", "Hãy nêu cách tạo / gỡ mật khẩu Word", "File → Info → Protect Document → Encrypt with Password (hoặc Save As → Tools)", "Mail & Hình", false], ["H", "Hãy nêu quy định đặt tên tệp", "Tối đa 255 ký tự; cấm \\ / : * ? \" < > | (mẫu lỗi: Hoc_phan_tin1?)", "Windows", false], ["K", "Kết quả 10010 / 10111 (AND / OR)", "10010 = 10110 AND 11010 | 10111 = 10110 OR 10011", "Nhị phân", false], ["M", "Muốn chèn sơ đồ tổ chức vào Slide", "Insert → SmartArt → Hierarchy", "PowerPoint", false], ["M", "Muốn in 2 trang/tờ, chẵn, lẻ, bôi đen, hiện tại", "2 Pages Per Sheet | Even | Odd | Print Selection | Print Current Page", "Word & Bảng", false], ["M", "Muốn thụt đầu dòng đoạn 1 / đoạn 2", "First line (đoạn 1) / Hanging (đoạn 2)", "Word & Bảng", false], ["N", "Nếu chọn Page Color / Page Borders", "Đổ màu nền trang / Tạo đường viền trang", "Word & Bảng", false], ["N", "Nếu chọn Decimal (Alignment) và Leader 3/4", "Căn cột Đơn giá / Thành tiền", "Word & Bảng", false], ["Q", "Quá trình truyền dữ liệu trên mạng", "3 bước (gói thông tin, truyền tín hiệu, nhận và giải mã)", "Windows", false], ["S", "Sơ đồ mạng LAN (Hình H2)", "Sơ đồ hình sao (STAR)", "Windows", false], ["T", "Tại hình 1 (PowerPoint): công cụ 1 / 2", "1: Normal View | 2: Slide Sorter View", "PowerPoint", false], ["T", "Tại hình 2 (Hình K11 – PowerPoint mới)", "1: Blank presentation | 4: Theme | 5: Templates Online", "PowerPoint", false], ["T", "Tại hình 3 / 4 (Hình K23 – Trigger & Action)", "1: Âm thanh đi kèm | 2: Điều khiển hành động | 3: Vị trí liên kết Trigger", "PowerPoint", false], ["T", "Tại hình 4 (Chart Animation – Hình F11)", "As one object (1 lần) | By Category (Hà Nội → Đà Nẵng → TP.HCM)", "PowerPoint", false], ["T", "Tại hình 4 (Effect Options – Hình D14)", "Sound | Direction | After Animation | All at once", "PowerPoint", false], ["T", "Tại ô B2 gõ Max(D2:D5) / B1 gõ Sum(Above)", "Max(D2:D5) = 10 | Sum(Above) = tổng cột trên", "Word & Bảng", false], ["T", "Trên thanh Recording (Hình E24): công cụ 9", "Di chuyển sang đối tượng kế tiếp", "PowerPoint", false], ["T", "Trộn thư (Hình g11): công cụ 1, 2, 7, 8", "1: Kiểu gốc | 2: Dữ liệu nguồn | 7: Chèn trường | 8: Xem trước danh sách", "Mail & Hình", false], ["T", "Trong khi soạn thảo: font .VnTime / Arial / VNI-Times", ".Vn... → TCVN3 | Arial, Times New Roman → Unicode | VNI-... → VNI | .VnTimeH → viết hoa", "Phím tắt", false], ["T", "Trong quy trình xử lý thông tin: Bước 1, 2, 3", "B1: Vào thông tin | B2: Xử lý (50*1000) | B3: Xuất và lưu trữ", "Windows", false]]};
+    const STORAGE = {
+      PROGRESS: 'tinhoc_pro_v2_progress',
+      CARDS: 'tinhoc_pro_v2_cards',
+      STEPS: 'tinhoc_pro_v2_steps',
+      BEST_MOCK: 'tinhoc_pro_v2_best_mock',
+      THEME: 'tinhoc_pro_v2_theme',
+    };
+
+    let state = {
+      progress: {}, // qid -> 'right' | 'wrong'
+      cards: {},    // figIdx -> true (mastered)
+      steps: {},    // s1 -> true
+      bestMock: null, // { right, total, score10 }
+      selectedTopics: new Set(DATA.topics.map(t => t.id)),
+      csLetter: '',
+      fcIdx: 0,
+      quiz: null,
+      binTask: null,
+      pgBits: [0, 0, 1, 0, 0, 1, 0, 1], // 37 default
+      timerInt: null,
+    };
+
+    function loadState() {
+      try {
+        state.progress = JSON.parse(localStorage.getItem(STORAGE.PROGRESS) || '{}');
+        state.cards = JSON.parse(localStorage.getItem(STORAGE.CARDS) || '{}');
+        state.steps = JSON.parse(localStorage.getItem(STORAGE.STEPS) || '{}');
+        state.bestMock = JSON.parse(localStorage.getItem(STORAGE.BEST_MOCK) || 'null');
+        if (localStorage.getItem(STORAGE.THEME) === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.getElementById('themeBtn').textContent = '☀️';
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE.PROGRESS, JSON.stringify(state.progress));
+        localStorage.setItem(STORAGE.CARDS, JSON.stringify(state.cards));
+        localStorage.setItem(STORAGE.STEPS, JSON.stringify(state.steps));
+        localStorage.setItem(STORAGE.BEST_MOCK, JSON.stringify(state.bestMock));
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeBtn').textContent = isDark ? '☀️' : '🌙';
+      try { localStorage.setItem(STORAGE.THEME, isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    function switchTab(id) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + id).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === id;
+        b.className = 'tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition ' +
+          (active ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function markStep(k) {
+      state.steps[k] = true;
+      saveState();
+      renderPlan();
+    }
+
+    function renderPlan() {
+      const total = DATA.questions.length;
+      const rightCnt = Object.values(state.progress).filter(v => v === 'right').length;
+      const wrongCnt = Object.values(state.progress).filter(v => v === 'wrong').length;
+      const cardDone = Object.values(state.cards).filter(Boolean).length;
+
+      // Readiness formula: 70% questions mastered + 20% figure cards + 10% errata step
+      const pct = Math.min(100, Math.round((rightCnt / total) * 70 + (cardDone / DATA.figures.length) * 20 + (state.steps.s1 ? 10 : 0)));
+      document.getElementById('plan-pct').textContent = pct + '%';
+      document.getElementById('plan-bar').style.width = pct + '%';
+      document.getElementById('hdr-readiness').textContent = `Sẵn sàng: ${pct}%`;
+      document.getElementById('plan-mini-stats').textContent = `${rightCnt}/${total} câu thuộc • ${cardDone}/${DATA.figures.length} thẻ Hình`;
+      document.getElementById('quick-wrong-cnt').textContent = wrongCnt;
+
+      if (pct >= 85) {
+        document.getElementById('plan-hero-title').textContent = '🎉 Bạn đã sẵn sàng vào phòng thi!';
+        document.getElementById('plan-hero-sub').textContent = 'Chỉ cần làm thêm 1 lượt thi thử 40 câu để giữ phản xạ trước giờ thi.';
+      } else if (pct >= 40) {
+        document.getElementById('plan-hero-title').textContent = '🔥 Tiến độ rất tốt — tiếp tục giữ nhịp!';
+        document.getElementById('plan-hero-sub').textContent = `Còn ${wrongCnt} câu cần ôn lại. Tập trung vào các chuyên đề chưa đạt 80%.`;
+      } else {
+        document.getElementById('plan-hero-title').textContent = 'Bắt đầu Chặng 1 ngay nhé!';
+        document.getElementById('plan-hero-sub').textContent = 'Đi lần lượt 4 chặng (~75 phút tổng cộng) để nắm chắc 100% P1 & P2 mà không học vẹt.';
+      }
+
+      document.getElementById('step1-badge').textContent = state.steps.s1 ? '✅ Đã đọc' : 'Chưa đọc';
+      document.getElementById('step1-badge').className = 'text-xs font-bold ' + (state.steps.s1 ? 'text-emerald-600' : 'text-slate-400');
+      document.getElementById('step2-badge').textContent = `${cardDone}/${DATA.figures.length} Hình thuộc`;
+      document.getElementById('step2-badge').className = 'text-xs font-bold ' + (cardDone === DATA.figures.length ? 'text-emerald-600' : 'text-teal-600');
+      document.getElementById('step3-badge').textContent = `${rightCnt}/${total} câu thuộc`;
+      document.getElementById('step4-badge').textContent = state.bestMock ? `Cao nhất: ${state.bestMock.score10}đ` : 'Chưa thi thử';
+      document.getElementById('step4-badge').className = 'text-xs font-bold ' + (state.bestMock && Number(state.bestMock.score10) >= 8.5 ? 'text-emerald-600' : 'text-rose-600');
+
+      document.getElementById('plan-topic-grid').innerHTML = DATA.topics.map(t => {
+        const qs = DATA.questions.map((q, id) => ({ id, t: q[0] })).filter(x => x.t === t.id);
+        const ok = qs.filter(x => state.progress[x.id] === 'right').length;
+        const p = Math.round((ok / qs.length) * 100);
+        return `<button onclick="practiceTopic(${t.id})" class="text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-sm">${t.icon} ${t.name}</span>
+            <span class="text-xs font-extrabold ${p >= 80 ? 'text-emerald-600' : 'text-indigo-600'}">${ok}/${qs.length}</span>
+          </div>
+          <p class="text-[11px] text-slate-500 line-clamp-2">${t.desc}</p>
+          <div class="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden">
+            <div class="bg-indigo-600 h-1.5 rounded-full" style="width:${p}%"></div>
+          </div>
+        </button>`;
+      }).join('');
+    }
+
+    function practiceTopic(tid) {
+      state.selectedTopics = new Set([tid]);
+      renderTopicChips();
+      switchTab('quiz');
+      document.getElementById('quiz-mode').value = 'all';
+      document.getElementById('quiz-count').value = '999';
+      document.getElementById('quiz-feedback').value = 'instant';
+      startQuiz();
+    }
+
+    function launchQuickMode(mode, count, feedback) {
+      state.selectedTopics = new Set(DATA.topics.map(t => t.id));
+      renderTopicChips();
+      switchTab('quiz');
+      document.getElementById('quiz-mode').value = mode;
+      document.getElementById('quiz-count').value = String(count);
+      document.getElementById('quiz-feedback').value = feedback;
+      startQuiz();
+    }
+
+    function launchMockExam() {
+      state.selectedTopics = new Set(DATA.topics.map(t => t.id));
+      renderTopicChips();
+      switchTab('quiz');
+      document.getElementById('quiz-mode').value = 'all';
+      document.getElementById('quiz-count').value = '40';
+      document.getElementById('quiz-feedback').value = 'exam';
+      startQuiz(null, true);
+    }
+
+    // TAB 2: Golden rules + 12 cards
+    function renderGoldenRules() {
+      const colors = {
+        indigo: 'border-indigo-200 dark:border-indigo-900 bg-indigo-50/50 dark:bg-indigo-950/30',
+        teal: 'border-teal-200 dark:border-teal-900 bg-teal-50/50 dark:bg-teal-950/30',
+        sky: 'border-sky-200 dark:border-sky-900 bg-sky-50/50 dark:bg-sky-950/30',
+        amber: 'border-amber-200 dark:border-amber-900 bg-amber-50/50 dark:bg-amber-950/30',
+        pink: 'border-pink-200 dark:border-pink-900 bg-pink-50/50 dark:bg-pink-950/30',
+        violet: 'border-violet-200 dark:border-violet-900 bg-violet-50/50 dark:bg-violet-950/30',
+      };
+      document.getElementById('golden-rules-grid').innerHTML = DATA.rules.map(r => `
+        <div class="rounded-2xl border p-4 space-y-2 ${colors[r.color]}">
+          <h3 class="font-extrabold text-sm sm:text-base">${r.title}</h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+            ${r.items.map(it => `<li>• ${it}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    function renderFigures() {
+      const f = DATA.figures[state.fcIdx];
+      const ok = !!state.cards[state.fcIdx];
+      document.getElementById('fc-box').classList.remove('flipped');
+      document.getElementById('fc-counter').textContent = `${state.fcIdx + 1} / ${DATA.figures.length}`;
+      document.getElementById('fc-front').textContent = f[0];
+      document.getElementById('fc-status-pill').innerHTML = ok
+        ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300">✅ Đã đánh dấu thuộc</span>'
+        : '<span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-300">Chưa thuộc</span>';
+      document.getElementById('fc-back').innerHTML = f[1].map(x => `<li>• ${x}</li>`).join('');
+
+      document.getElementById('fig-grid').innerHTML = DATA.figures.map((fig, idx) => `
+        <button onclick="state.fcIdx=${idx}; renderFigures();" class="text-left rounded-xl p-3 border transition ${idx === state.fcIdx ? 'border-indigo-500 ring-1 ring-indigo-500' : 'border-slate-200 dark:border-slate-800'} ${state.cards[idx] ? 'bg-emerald-50/50 dark:bg-emerald-950/20' : 'bg-white dark:bg-slate-900'}">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-bold text-xs truncate">${fig[0]}</span>
+            <span class="text-xs">${state.cards[idx] ? '✅' : '○'}</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function moveCard(d) {
+      state.fcIdx = (state.fcIdx + d + DATA.figures.length) % DATA.figures.length;
+      renderFigures();
+    }
+
+    function markCard(mastered) {
+      state.cards[state.fcIdx] = mastered;
+      saveState();
+      renderPlan();
+      moveCard(1);
+    }
+
+    // TAB 3: QUIZ
+    function renderTopicChips() {
+      document.getElementById('topic-chips').innerHTML = DATA.topics.map(t => {
+        const count = DATA.questions.filter(q => q[0] === t.id).length;
+        const on = state.selectedTopics.has(t.id);
+        return `<button onclick="toggleTopic(${t.id})" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${on ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700'}">${t.icon} ${t.short} (${count})</button>`;
+      }).join('');
+    }
+
+    function toggleTopic(id) {
+      if (state.selectedTopics.has(id)) {
+        if (state.selectedTopics.size > 1) state.selectedTopics.delete(id);
+      } else state.selectedTopics.add(id);
+      renderTopicChips();
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startQuiz(overrideIds = null, isMock = false) {
+      const mode = document.getElementById('quiz-mode').value;
+      const limit = parseInt(document.getElementById('quiz-count').value, 10);
+      const feedback = document.getElementById('quiz-feedback').value;
+
+      let pool = [];
+      if (overrideIds) {
+        pool = overrideIds.map(i => ({ id: i, raw: DATA.questions[i] }));
+      } else {
+        pool = DATA.questions.map((raw, id) => ({ id, raw })).filter(x => state.selectedTopics.has(x.raw[0]));
+        if (mode === 'wrong') pool = pool.filter(x => state.progress[x.id] === 'wrong');
+        else if (mode === 'unmastered') pool = pool.filter(x => state.progress[x.id] !== 'right');
+        else if (mode === 'figure') pool = pool.filter(x => x.raw[5] === 'figure');
+        else if (mode === 'errata') pool = pool.filter(x => x.raw[5] === 'errata');
+      }
+
+      if (!pool.length) {
+        alert('Không có câu nào khớp bộ lọc này (tuyệt vời — bạn đã làm đúng hết nhóm này!).');
+        return;
+      }
+
+      pool = shuffle(pool).slice(0, overrideIds ? pool.length : limit).map(item => {
+        const [topic, stem, opts, ans, exp, tag] = item.raw;
+        const mixed = shuffle(opts.map((text, idx) => ({ text, isCorrect: idx === ans })));
+        return { id: item.id, topic, stem, options: mixed.map(m => m.text), answer: mixed.findIndex(m => m.isCorrect), exp, tag, chosen: null };
+      });
+
+      state.quiz = { items: pool, idx: 0, feedback, isMock, startedAt: Date.now(), durationSec: isMock ? 30 * 60 : null };
+      document.getElementById('quiz-setup').classList.add('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+
+      clearInterval(state.timerInt);
+      state.timerInt = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - state.quiz.startedAt) / 1000);
+        if (state.quiz.durationSec) {
+          const rem = Math.max(0, state.quiz.durationSec - elapsed);
+          document.getElementById('quiz-timer').textContent = `⏱ ${String(Math.floor(rem / 60)).padStart(2, '0')}:${String(rem % 60).padStart(2, '0')}`;
+          if (rem === 0) finishQuiz();
+        } else {
+          document.getElementById('quiz-timer').textContent = `${String(Math.floor(elapsed / 60)).padStart(2, '0')}:${String(elapsed % 60).padStart(2, '0')}`;
+        }
+      }, 1000);
+      renderQ();
+    }
+
+    function renderQ() {
+      const qz = state.quiz;
+      const q = qz.items[qz.idx];
+      const topicObj = DATA.topics[q.topic];
+      const L = ['A', 'B', 'C', 'D'];
+
+      document.getElementById('quiz-progress-label').textContent = `Câu ${qz.idx + 1} / ${qz.items.length}`;
+      document.getElementById('quiz-bar').style.width = `${((qz.idx + 1) / qz.items.length) * 100}%`;
+      document.getElementById('q-topic-badge').textContent = `${topicObj.icon} ${topicObj.name}`;
+
+      const sp = document.getElementById('q-special-badge');
+      if (q.tag === 'errata') {
+        sp.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300';
+        sp.textContent = '⚠️ Có lỗi/bẫy trong sách in';
+      } else if (q.tag === 'figure') {
+        sp.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-300';
+        sp.textContent = '🖼️ Quy ước Số hiệu Hình';
+      } else sp.className = 'hidden';
+
+      document.getElementById('q-stem').textContent = q.stem;
+      const showAns = qz.feedback === 'instant' && q.chosen !== null;
+
+      document.getElementById('q-options').innerHTML = q.options.map((opt, i) => {
+        let cls = 'border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/30';
+        if (q.chosen === i && !showAns) cls = 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 ring-1 ring-indigo-500';
+        if (showAns) {
+          if (i === q.answer) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200';
+          else if (i === q.chosen) cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200';
+          else cls = 'border-slate-200 dark:border-slate-800 opacity-60';
+        }
+        return `<button onclick="chooseOpt(${i})" class="w-full text-left flex items-start gap-3 p-3.5 rounded-xl border transition ${cls}">
+          <span class="w-6 h-6 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-bold shrink-0">${L[i]}</span>
+          <span class="text-sm leading-snug">${opt}</span>
+        </button>`;
+      }).join('');
+
+      const exp = document.getElementById('q-exp');
+      if (showAns) {
+        const ok = q.chosen === q.answer;
+        exp.className = 'rounded-xl p-3.5 text-sm leading-relaxed border ' + (ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-200' : 'bg-rose-50 border-rose-200 text-rose-900 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200');
+        exp.innerHTML = `<b>${ok ? '✅ Chính xác!' : '❌ Chưa đúng — Đáp án đúng là ' + L[q.answer] + '.'}</b> ${q.exp}`;
+      } else exp.className = 'hidden';
+
+      document.getElementById('btn-prev').disabled = qz.idx === 0;
+      document.getElementById('btn-next').textContent = qz.idx === qz.items.length - 1 ? 'Nộp bài ✓' : 'Câu tiếp →';
+
+      document.getElementById('q-palette').innerHTML = qz.items.map((it, idx) => {
+        let cls = 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700';
+        if (it.chosen !== null) {
+          if (qz.feedback === 'instant') cls = it.chosen === it.answer ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-rose-600 text-white border-rose-600';
+          else cls = 'bg-indigo-600 text-white border-indigo-600';
+        }
+        if (idx === qz.idx) cls += ' ring-2 ring-amber-400';
+        return `<button onclick="jumpQ(${idx})" class="w-8 h-8 rounded-lg border text-xs font-semibold ${cls}">${idx + 1}</button>`;
+      }).join('');
+    }
+
+    function chooseOpt(i) {
+      const qz = state.quiz;
+      const q = qz.items[qz.idx];
+      if (qz.feedback === 'instant' && q.chosen !== null) return;
+      q.chosen = i;
+      renderQ();
+    }
+
+    function jumpQ(idx) { state.quiz.idx = idx; renderQ(); }
+    function prevQ() { if (state.quiz.idx > 0) { state.quiz.idx--; renderQ(); } }
+    function nextQ() {
+      if (state.quiz.idx < state.quiz.items.length - 1) { state.quiz.idx++; renderQ(); }
+      else finishQuiz();
+    }
+    function quitQuiz() {
+      clearInterval(state.timerInt);
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-setup').classList.remove('hidden');
+    }
+
+    function finishQuiz() {
+      clearInterval(state.timerInt);
+      const qz = state.quiz;
+      let right = 0, wrongIds = [], byTopic = {};
+      qz.items.forEach(q => {
+        if (!byTopic[q.topic]) byTopic[q.topic] = { ok: 0, total: 0 };
+        byTopic[q.topic].total++;
+        if (q.chosen === q.answer) {
+          right++;
+          byTopic[q.topic].ok++;
+          state.progress[q.id] = 'right';
+        } else {
+          wrongIds.push(q.id);
+          state.progress[q.id] = 'wrong';
+        }
+      });
+      const total = qz.items.length;
+      const score10 = ((right / total) * 10).toFixed(1);
+      if (qz.isMock && (!state.bestMock || Number(score10) > Number(state.bestMock.score10))) {
+        state.bestMock = { right, total, score10 };
+      }
+      saveState();
+      renderPlan();
+
+      const L = ['A', 'B', 'C', 'D'];
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+      document.getElementById('res-score').textContent = `${right}/${total} (${score10}đ)`;
+      document.getElementById('res-sub').textContent = wrongIds.length
+        ? `Còn ${wrongIds.length} câu sai. Bấm nút đỏ bên dưới để ôn lại ngay cho thuộc hẳn.`
+        : 'Tuyệt vời! Bạn đạt 100% ở lượt này.';
+
+      document.getElementById('res-breakdown').innerHTML = Object.entries(byTopic).map(([tid, st]) => {
+        const t = DATA.topics[Number(tid)];
+        const good = st.ok === st.total;
+        return `<span class="text-xs font-bold px-2.5 py-1 rounded-full ${good ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}">${t.icon} ${t.short}: ${st.ok}/${st.total}</span>`;
+      }).join('');
+
+      const retryBtn = document.getElementById('btn-retry-wrong');
+      retryBtn.classList.toggle('hidden', wrongIds.length === 0);
+      retryBtn.onclick = () => { document.getElementById('quiz-feedback').value = 'instant'; startQuiz(wrongIds, false); };
+
+      document.getElementById('res-review').innerHTML = qz.items.map((q, idx) => {
+        const ok = q.chosen === q.answer;
+        return `<div class="bg-white dark:bg-slate-900 border ${ok ? 'border-emerald-200 dark:border-emerald-900' : 'border-rose-200 dark:border-rose-900'} rounded-xl p-4 text-sm space-y-1">
+          <div class="font-bold">${ok ? '✅' : '❌'} Câu ${idx + 1}: ${q.stem}</div>
+          <div class="text-xs text-slate-600 dark:text-slate-400">Bạn chọn: <b>${q.chosen !== null ? L[q.chosen] + '. ' + q.options[q.chosen] : 'Bỏ trống'}</b> | Đáp án đúng: <b class="text-emerald-700 dark:text-emerald-400">${L[q.answer]}. ${q.options[q.answer]}</b></div>
+          <div class="text-xs text-slate-600 dark:text-slate-300 pt-1">${q.exp}</div>
+        </div>`;
+      }).join('');
+    }
+
+    function backToSetup() {
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-setup').classList.remove('hidden');
+      renderPlan();
+    }
+
+    function resetProgress() {
+      if (!confirm('Xóa toàn bộ tiến độ câu hỏi, thẻ Hình và điểm thi thử đã lưu?')) return;
+      state.progress = {}; state.cards = {}; state.steps = {}; state.bestMock = null;
+      saveState(); renderPlan(); renderFigures();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (!state.quiz || document.getElementById('quiz-active').classList.contains('hidden')) return;
+      if (['1','2','3','4'].includes(e.key)) chooseOpt(parseInt(e.key, 10) - 1);
+      else if (e.key === 'ArrowRight' || e.key === 'Enter') nextQ();
+      else if (e.key === 'ArrowLeft') prevQ();
+    });
+
+    // TAB 4: Interactive Bit Playground + Drill
+    const WEIGHTS = [128, 64, 32, 16, 8, 4, 2, 1];
+    function renderPlayground() {
+      document.getElementById('bit-playground').innerHTML = WEIGHTS.map((w, i) => {
+        const on = state.pgBits[i] === 1;
+        return `<button onclick="toggleBit(${i})" class="rounded-xl p-2.5 border-2 text-center transition ${on ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900'}">
+          <div class="text-[10px] font-semibold ${on ? 'text-indigo-200' : 'text-slate-400'}">${w}</div>
+          <div class="text-xl font-mono font-extrabold">${state.pgBits[i]}</div>
+        </button>`;
+      }).join('');
+      const dec = WEIGHTS.reduce((acc, w, i) => acc + (state.pgBits[i] ? w : 0), 0);
+      const parts = WEIGHTS.filter((w, i) => state.pgBits[i]);
+      document.getElementById('pg-bin').textContent = dec.toString(2);
+      document.getElementById('pg-dec').textContent = dec;
+      document.getElementById('pg-sum').textContent = parts.length ? parts.join(' + ') : '0';
+    }
+    function toggleBit(i) { state.pgBits[i] = state.pgBits[i] ? 0 : 1; renderPlayground(); }
+    function setPgDec(n) {
+      state.pgBits = WEIGHTS.map(w => (n & w) ? 1 : 0);
+      renderPlayground();
+    }
+
+    function newBinTask(type) {
+      document.getElementById('bin-feedback').className = 'hidden';
+      document.getElementById('bin-input').value = '';
+      let task;
+      if (type === 'conv') {
+        const pool = [18, 25, 28, 32, 33, 34, 37, 56, 13, 22, 42, 48, 52];
+        const n = pool[Math.floor(Math.random() * pool.length)];
+        task = { label: 'Đổi từ hệ 10 sang hệ 2', prompt: `${n} (hệ 10) = ? (hệ 2)`, answer: n.toString(2), hint: `${n} = ${WEIGHTS.filter(w => n & w).join(' + ')} ⇒ ${n.toString(2)}` };
+      } else if (type === 'bin2dec') {
+        const n = 10 + Math.floor(Math.random() * 50);
+        task = { label: 'Đổi từ hệ 2 sang hệ 10', prompt: `${n.toString(2)} (hệ 2) = ? (hệ 10)`, answer: String(n), hint: `Cộng trọng số các bit = 1 của ${n.toString(2)} được ${n}.` };
+      } else if (type === 'add') {
+        const a = 9 + Math.floor(Math.random() * 20), b = 9 + Math.floor(Math.random() * 18);
+        task = { label: 'Cộng nhị phân', prompt: `${a.toString(2)} + ${b.toString(2)} = ?`, answer: (a + b).toString(2), hint: `${a} + ${b} = ${a + b} ⇒ ${(a + b).toString(2)}.` };
+      } else {
+        const op = Math.random() > 0.5 ? 'AND' : 'OR';
+        const a = 16 + Math.floor(Math.random() * 16), b = 16 + Math.floor(Math.random() * 16);
+        const res = op === 'AND' ? (a & b) : (a | b);
+        task = { label: `Phép logic ${op}`, prompt: `${a.toString(2)} ${op} ${b.toString(2)} = ?`, answer: res.toString(2), hint: `So từng cột bit (${op === 'AND' ? 'cả hai = 1 → 1' : 'chỉ cần một = 1 → 1'}): ${res.toString(2)}.` };
+      }
+      state.binTask = task;
+      document.getElementById('bin-type').textContent = task.label;
+      document.getElementById('bin-prompt').textContent = task.prompt;
+    }
+    function checkBin() {
+      const val = document.getElementById('bin-input').value.trim().replace(/\s+/g, '');
+      if (!val) return;
+      const fb = document.getElementById('bin-feedback');
+      const ok = val === state.binTask.answer;
+      fb.className = 'rounded-xl p-3.5 text-sm border ' + (ok ? 'bg-emerald-50 border-emerald-200 text-emerald-900 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-200' : 'bg-rose-50 border-rose-200 text-rose-900 dark:bg-rose-950/40 dark:border-rose-800 dark:text-rose-200');
+      fb.innerHTML = ok ? `✅ Chính xác! ${state.binTask.hint}` : `❌ Chưa đúng (bạn nhập <code>${val}</code>). Đáp án đúng: <b>${state.binTask.answer}</b>. ${state.binTask.hint}`;
+    }
+    function showBinHint() {
+      const fb = document.getElementById('bin-feedback');
+      fb.className = 'rounded-xl p-3.5 text-sm border bg-indigo-50 border-indigo-200 text-indigo-900 dark:bg-indigo-950/40 dark:border-indigo-800 dark:text-indigo-200';
+      fb.innerHTML = `💡 Lời giải: ${state.binTask.hint}`;
+    }
+
+    // TAB 5: Errata & Cheatsheet
+    function renderErrata() {
+      document.getElementById('errata-list').innerHTML = DATA.errata.map((e, i) => `
+        <div class="bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900 rounded-xl p-4 space-y-1">
+          <div class="font-bold text-sm">${i + 1}. ${e[0]}</div>
+          <div class="text-xs text-rose-600 dark:text-rose-400"><b>Sách in:</b> ${e[1]}</div>
+          <div class="text-xs text-emerald-700 dark:text-emerald-400"><b>Chuẩn:</b> ${e[2]}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderCheatsheet() {
+      const letters = ['', ...new Set(DATA.cheatsheet.map(c => c[0]))];
+      document.getElementById('cs-letters').innerHTML = letters.map(l => {
+        const on = state.csLetter === l;
+        return `<button onclick="state.csLetter='${l}'; renderCheatsheet();" class="px-2.5 py-1 rounded-lg text-xs font-bold border ${on ? 'bg-indigo-600 text-white border-indigo-600' : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${l || 'Tất cả'}</button>`;
+      }).join('');
+      const q = document.getElementById('cs-search').value.trim().toLowerCase();
+      const cat = document.getElementById('cs-cat').value;
+      const rows = DATA.cheatsheet.filter(r => (!state.csLetter || r[0] === state.csLetter) && (!cat || r[3] === cat) && (!q || (r[1] + ' ' + r[2]).toLowerCase().includes(q)));
+      document.getElementById('cs-count').textContent = `Hiển thị ${rows.length} / ${DATA.cheatsheet.length} dòng mẹo chuẩn hóa`;
+      document.getElementById('cs-list').innerHTML = rows.map(r => `
+        <div class="bg-white dark:bg-slate-900 border ${r[4] ? 'border-amber-300 dark:border-amber-800' : 'border-slate-200 dark:border-slate-800'} rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center gap-2 justify-between">
+          <div class="space-y-0.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[11px] font-extrabold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">${r[0]}</span>
+              <span class="text-sm font-bold">${r[1]}</span>
+              ${r[4] ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300">Đính chính</span>' : ''}
+            </div>
+            <div class="text-sm text-indigo-700 dark:text-indigo-300 font-medium">⇒ ${r[2]}</div>
+          </div>
+          <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0 self-start sm:self-center">${r[3]}</span>
+        </div>
+      `).join('');
+    }
+
+    // Boot
+    loadState();
+    switchTab('plan');
+    renderPlan();
+    renderGoldenRules();
+    renderFigures();
+    renderTopicChips();
+    renderPlayground();
+    newBinTask('conv');
+    renderErrata();
+    renderCheatsheet();
+  </script>
+</body>
+</html>
